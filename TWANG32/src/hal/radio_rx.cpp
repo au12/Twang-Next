@@ -3,6 +3,7 @@
 #include <SPI.h>
 #include "../../config.h"
 #include "../link/twang_link.h"
+#include "../link/twang_rf69.h"
 
 namespace radio_rx {
 
@@ -33,11 +34,8 @@ static void IRAM_ATTR onDio0() {
 }
 
 static void applyConfig(uint8_t net, const uint32_t* khz, uint8_t channel) {
-  uint8_t sw[4];
-  syncWord(net, sw);
-  s_radio->standby();
-  s_radio->setSyncWord(sw, 4);
-  s_radio->setFrequency(clampChannelKhz(khz[channel]) / 1000.0f);
+  rfSetNetwork(*s_radio, net);
+  rfTune(*s_radio, khz[channel]);
 }
 
 static void task(void*) {
@@ -57,6 +55,11 @@ static void task(void*) {
   bool transmitting = false;
   uint32_t txStart = 0;
   uint8_t downSeq = 0;
+  // Haptic and sleep commands ride on downlinks and are repeated until the controller
+  // acknowledges them (Up.dnAck), so a missed listen window can't swallow a buzz.
+  uint16_t cmdHap = 0;
+  bool cmdSleep = false;
+  uint8_t cmdSeq = 0;  // seq of the last downlink that carried a command (0 = none in flight)
   uint16_t pktCount = 0;
   uint32_t pktWindow = millis();
   uint8_t buf[64];
@@ -71,7 +74,7 @@ static void task(void*) {
         transmitting = false;
         if (tuned != rx.channel) {  // we just told the controller to move: follow it
           tuned = rx.channel;
-          s_radio->setFrequency(clampChannelKhz(khz[tuned]) / 1000.0f);
+          rfTune(*s_radio, khz[tuned]);
         }
         s_radio->startReceive();
       }
@@ -95,17 +98,27 @@ static void task(void*) {
         s_status.lowBatt = up.flags & UF_LOW_BATT;
         s_status.imuFault = up.flags & UF_IMU_FAULT;
         s_status.lastSeenMs = now;
-        uint16_t hap = s_hapticMs;
-        bool sleepNow = s_sleepReq;
-        if (up.flags & UF_LISTEN) { s_hapticMs = 0; s_sleepReq = false; }
+        if (up.flags & UF_LISTEN) {  // collect new commands for this downlink
+          if (s_hapticMs > cmdHap) cmdHap = s_hapticMs;
+          cmdSleep = cmdSleep || s_sleepReq;
+          s_hapticMs = 0;
+          s_sleepReq = false;
+        }
         portEXIT_CRITICAL(&s_mux);
 
+        if (cmdSeq && up.dnAck == cmdSeq) {  // the controller has them: done
+          cmdSeq = 0;
+          cmdHap = 0;
+          cmdSleep = false;
+        }
         if (up.flags & UF_LISTEN) {
           Down d;
           d.seq = ++downSeq;
+          if (!d.seq) d.seq = ++downSeq;  // 0 means "nothing received" in dnAck
           d.channel = rx.channel;
-          d.haptic4ms = (uint8_t)min<uint16_t>((hap + 3) / 4, 255);
-          d.flags = sleepNow ? DF_SLEEP : 0;
+          d.haptic4ms = (uint8_t)min<uint16_t>((cmdHap + 3) / 4, 255);
+          d.flags = cmdSleep ? DF_SLEEP : 0;
+          if (cmdHap || cmdSleep) cmdSeq = d.seq;
           d.rssi = (int8_t)constrain((int)rssi, -127, 0);
           d.loss = rx.lossPercent();
           int n = encodeDown(d, buf);
@@ -121,9 +134,20 @@ static void task(void*) {
 
     // channel management and config changes (only while receiving)
     if (!transmitting) {
+      // Nobody listening (the controller is off, asleep or out of range): drop pending
+      // commands, or a sleep request would put it straight back to sleep when it wakes.
+      if (!rx.connected(now) && (cmdSeq || cmdHap || cmdSleep || s_hapticMs || s_sleepReq)) {
+        cmdSeq = 0;
+        cmdHap = 0;
+        cmdSleep = false;
+        portENTER_CRITICAL(&s_mux);
+        s_hapticMs = 0;
+        s_sleepReq = false;
+        portEXIT_CRITICAL(&s_mux);
+      }
       if (rx.poll(now) && !rx.connected(now) && tuned != rx.channel) {
         tuned = rx.channel;
-        s_radio->setFrequency(clampChannelKhz(khz[tuned]) / 1000.0f);
+        rfTune(*s_radio, khz[tuned]);
         s_radio->startReceive();
       }
       bool pending;
@@ -162,7 +186,7 @@ bool begin(uint8_t netId, const uint32_t channelsKhz[3]) {
   s_spi->begin(RADIO_SCK_PIN, RADIO_MISO_PIN, RADIO_MOSI_PIN, RADIO_CS_PIN);
   s_mod = new Module(RADIO_CS_PIN, RADIO_DIO0_PIN, RADIO_RST_PIN, RADIOLIB_NC, *s_spi, SPISettings(8000000, MSBFIRST, SPI_MODE0));
   s_radio = new RF69(s_mod);
-  int16_t st = s_radio->begin(clampChannelKhz(channelsKhz[0]) / 1000.0f, BITRATE_KBPS, FREQ_DEV_KHZ, RX_BW_KHZ, 10, PREAMBLE_BITS);
+  int16_t st = rfBegin(*s_radio, channelsKhz[0], netId);
   if (st != RADIOLIB_ERR_NONE) {
     Serial.printf("No 915 MHz radio found (RadioLib error %d); wireless controller disabled\n", st);
     delete s_radio;
@@ -172,11 +196,6 @@ bool begin(uint8_t netId, const uint32_t channelsKhz[3]) {
     s_radio = nullptr;
     return false;
   }
-  s_radio->setOutputPower(TX_POWER_DBM, true);  // RFM69HCW: high-power PA path, at its minimum setting
-  s_radio->setDataShaping(RADIOLIB_SHAPING_0_5);
-  s_radio->setEncoding(RADIOLIB_ENCODING_WHITENING);
-  s_radio->setCrcFiltering(true);
-  s_radio->variablePacketLengthMode(32);
   s_radio->setDio0Action(onDio0);
   s_cfgNet = netId;
   for (int i = 0; i < NUM_CHANNELS; i++) s_cfgKhz[i] = channelsKhz[i];
@@ -184,7 +203,10 @@ bool begin(uint8_t netId, const uint32_t channelsKhz[3]) {
   s_status.present = true;
   s_status.freqKhz = clampChannelKhz(channelsKhz[0]);
   s_present = true;
-  xTaskCreatePinnedToCore(task, "radio", 4096, nullptr, 4, &s_task, 0);
+  // Core 1 with the game loop, above it and above the web server (AsyncTCP runs at 10):
+  // the controller only listens for ~3.5 ms after asking for a downlink, so the answer
+  // has to go out promptly. Core 0 is avoided because Wi-Fi bursts there can stall it.
+  xTaskCreatePinnedToCore(task, "radio", 4096, nullptr, 12, &s_task, 1);
   Serial.printf("915 MHz radio ready on %.3f MHz, network %u\n", s_status.freqKhz / 1000.0f, netId);
   return true;
 }

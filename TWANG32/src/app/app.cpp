@@ -33,6 +33,9 @@ static uint32_t nextTickUs = 0;
 static uint32_t restartAt = 0;
 static uint32_t settingsSaveAt = 0;
 static uint8_t radioNet = 0;
+static tw::InputConfig inputCfg;  // the main loop's copy of settings.input (settings belong to the web task too)
+static uint32_t otaSeenAt = 0;
+static int otaSeenProgress = -1;
 
 bool post(const Cmd& c) { return cmdQ && xQueueSend(cmdQ, &c, 0) == pdTRUE; }
 uint32_t fps() { return fpsValue; }
@@ -58,19 +61,20 @@ static char* readFile(const char* path, size_t* len) {
   return buf;
 }
 
+// Runs on the main loop only, so the game never sees a half-loaded campaign. The web
+// server validates uploads before saving them, so a parse failure here means a file
+// damaged on flash: fall back to the built-in levels.
 static bool loadCampaign() {
   size_t n = 0;
   char* text = readFile("/campaign.json", &n);
   bool ok = false;
   if (text) {
-    tw::Campaign* tmp = (tw::Campaign*)malloc(sizeof(tw::Campaign));
-    if (tmp) {
-      tw::ParseResult pr = tw::parseCampaign(text, n, *tmp);
-      if (pr.ok) { memcpy(campaign, tmp, sizeof(tw::Campaign)); ok = true; }
-      else Serial.printf("campaign.json rejected: %s\n", pr.message);
-      free(tmp);
-    }
+    tw::ParseResult pr = tw::parseCampaign(text, n, *campaign);
+    if (pr.ok) ok = true;
+    else Serial.printf("campaign.json rejected: %s\n", pr.message);
     free(text);
+  } else if (LittleFS.exists("/campaign.json")) {
+    Serial.println("campaign.json could not be read (out of memory?); using the built-in campaign");
   }
   if (!ok) {
     tw::ParseResult pr = tw::parseCampaign((const char*)DEFAULT_CAMPAIGN, DEFAULT_CAMPAIGN_LEN - 1, *campaign);
@@ -118,6 +122,7 @@ static void applySettings() {
   o.lavaOffBrightness = s.lavaOffBrightness;
   o.attract = s.attract;
   o.telegraph = s.telegraph;
+  inputCfg = s.input;
   game.setDefaultMode((tw::Mode)s.defaultMode);
   sound.moveSound = s.moveSound;
   sound.musicOn = s.music;
@@ -167,8 +172,9 @@ static void handle(const Cmd& c) {
       settingsSaveAt = millis() + (c.a ? 10 : 1500);
       break;
     case CMD_CALIBRATE: {
-      tw::InputConfig cfg = settings.input;
+      tw::InputConfig cfg = inputCfg;
       if (controls::calibrate(cfg)) {
+        memcpy(inputCfg.offsetMg, cfg.offsetMg, sizeof cfg.offsetMg);
         xSemaphoreTake(settingsLock, portMAX_DELAY);
         memcpy(settings.input.offsetMg, cfg.offsetMg, sizeof cfg.offsetMg);
         xSemaphoreGive(settingsLock);
@@ -273,7 +279,7 @@ void loop() {
   uint32_t nowUs = micros();
   int steps = 0;
   while ((int32_t)(nowUs - nextTickUs) >= 0 && steps < 4) {
-    tw::Input in = controls::read(settings.input);
+    tw::Input in = controls::read(inputCfg);
     game.tick(in);
     tw::Event e;
     while (game.pollEvent(e)) {
@@ -288,6 +294,17 @@ void loop() {
     steps++;
   }
   if ((int32_t)(nowUs - nextTickUs) > 200000) nextTickUs = nowUs;  // fell far behind (flash write): resync
+
+  // A browser upload that dies halfway never reaches its "done" handler: don't leave
+  // the strip showing a progress bar forever.
+  if (otaProgress != otaSeenProgress) {
+    otaSeenProgress = otaProgress;
+    otaSeenAt = millis();
+  } else if (otaProgress >= 0 && millis() - otaSeenAt > 15000) {
+    Serial.println("Firmware upload stalled; back to the game");
+    web::abortUpdate();
+    otaProgress = -1;
+  }
 
   if (steps) {
     if (otaProgress >= 0) renderOta();

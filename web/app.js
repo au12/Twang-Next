@@ -970,6 +970,11 @@ const app = {
   },
   async uploadFirmware(file) {
     if (!file) return;
+    // An ESP32 app image starts with 0xE9 and names its chip at byte 12 (0 = ESP32). The
+    // "-merged" files start with padding, and the controller's image is for the ESP32-C3.
+    const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    if (head[0] !== 0xE9) { toast('That file is a full flash image. Use the -firmware.bin (or -ota.bin) file instead.'); return; }
+    if ((head[12] | (head[13] << 8)) !== 0) { toast('That firmware is for a different chip, probably the wireless controller.'); return; }
     if (!(await ask(`Install ${file.name} (${fmt(file.size / 1024)} KB)? TWANG restarts when it is done.`, 'Install'))) return;
     const bar = $('#otaBar');
     bar.hidden = false;

@@ -35,6 +35,9 @@ static portMUX_TYPE subsMux = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t lastState, lastMirror, lastJoy, lastCleanup;
 
 String apIp() { return WiFi.softAPIP().toString(); }
+void abortUpdate() {
+  if (Update.isRunning()) Update.abort();
+}
 
 // ------------------------------------------------------------------ helpers
 static void sendJson(AsyncWebServerRequest* r, int code, const String& body) {
@@ -379,6 +382,7 @@ static void routes() {
     [](AsyncWebServerRequest* r, const String& filename, size_t index, uint8_t* data, size_t len, bool final) {
       if (index == 0) {
         size_t total = r->contentLength();
+        if (Update.isRunning()) Update.abort();  // a previous upload that never finished
         otaProgress = 0;
         if (!Update.begin(total > 0 ? total : UPDATE_SIZE_UNKNOWN, U_FLASH)) Update.printError(Serial);
       }

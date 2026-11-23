@@ -5,17 +5,21 @@
   Samples the spring at ~833 Hz and streams its state to the main unit 400 times a
   second on 925 MHz. See docs/CONTROLLER.md for parts, wiring and setup.
 
-  Board: "XIAO_ESP32C3" (ESP32 Arduino core 3.x). Library: RadioLib.
-  Shared files twang_link.h / twang_imu.h are copies; edit them in TWANG32/src/link.
+  Board: "XIAO_ESP32C3" (ESP32 Arduino core 3.x or 4.x). Library: RadioLib 7 or 8.
+  Shared files twang_link.h / twang_imu.h / twang_rf69.h are copies; edit them in
+  TWANG32/src/link and run tools/sync-link.sh.
 */
 #include <RadioLib.h>
 #include <SPI.h>
 #include <Wire.h>
+#include <driver/gpio.h>
+#include <esp_idf_version.h>
 #include <esp_sleep.h>
 
 #include "controller_config.h"
 #include "twang_imu.h"
 #include "twang_link.h"
+#include "twang_rf69.h"
 
 using namespace twlink;
 
@@ -55,7 +59,17 @@ static uint32_t statsAt = 0, sent = 0, heard = 0;
 static int8_t lastRssiAtMain = 0;
 static uint8_t lastLossAtMain = 0;
 
-static void tune(uint8_t ch) { radio.setFrequency(clampChannelKhz(DEFAULT_CHANNELS_KHZ[ch]) / 1000.0f); }
+static void tune(uint8_t ch) { rfTune(radio, DEFAULT_CHANNELS_KHZ[ch]); }
+
+// Pins that must keep their level through deep sleep. Floating, the radio's reset and
+// chip-select lines drift (the breakout pulls RST up, which resets the radio out of its
+// 0.1 uA sleep into ~1.2 mA standby) and the motor driver input could pick up noise.
+static const uint8_t HELD_PINS[] = {PIN_RADIO_RST, PIN_RADIO_CS, PIN_HAPTIC};
+
+static void releaseHeldPins() {
+  gpio_deep_sleep_hold_dis();
+  for (uint8_t p : HELD_PINS) gpio_hold_dis((gpio_num_t)p);
+}
 
 static void buzz(uint16_t ms) {
   digitalWrite(PIN_HAPTIC, HIGH);
@@ -83,21 +97,34 @@ static int16_t median5(const int16_t* v) {
   return s[2];
 }
 
-static void deepSleep(bool motionWake, uint32_t timerSec) {
-  Serial.printf("sleeping (%s)\n", motionWake ? "move the spring to wake" : "battery low");
+static void deepSleep(bool motionWake, uint32_t timerSec, const char* why) {
+  Serial.printf("sleeping: %s\n", why);
   Serial.flush();
   digitalWrite(PIN_HAPTIC, LOW);
   if (radioOk) radio.sleep();
+  // RST low (radio running, so it stays in sleep), CS high (deselected), motor off
+  pinMode(PIN_RADIO_RST, OUTPUT);
+  digitalWrite(PIN_RADIO_RST, LOW);
+  pinMode(PIN_RADIO_CS, OUTPUT);
+  digitalWrite(PIN_RADIO_CS, HIGH);
+  for (uint8_t p : HELD_PINS) gpio_hold_en((gpio_num_t)p);
+  gpio_deep_sleep_hold_en();
   if (motionWake && imu.kind() == TwangImu::LSM6DSOX && imu.sleepUntilMotion(WAKE_THRESHOLD_MG)) {
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)  // ESP32 Arduino core 4.x
+    esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(1ULL << PIN_IMU_INT, ESP_GPIO_WAKEUP_GPIO_HIGH);
+#else
     esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_IMU_INT, ESP_GPIO_WAKEUP_GPIO_HIGH);
-  } else if (!timerSec) {
-    timerSec = 5;  // no wake-on-motion sensor: poll occasionally instead
+#endif
+  } else {
+    imu.powerDown();
+    if (!timerSec) timerSec = NO_SENSOR_RETRY_S;  // no wake-on-motion sensor: look again now and then
   }
   if (timerSec) esp_sleep_enable_timer_wakeup((uint64_t)timerSec * 1000000ULL);
   esp_deep_sleep_start();
 }
 
 void setup() {
+  releaseHeldPins();  // from the last deep sleep
   setCpuFrequencyMhz(CPU_MHZ);
   Serial.begin(115200);
   pinMode(PIN_HAPTIC, OUTPUT);
@@ -107,29 +134,19 @@ void setup() {
   analogReadResolution(12);
 #endif
 
-  battMv = readBattery();
-  if (battMv && battMv < CUTOFF_MV) deepSleep(false, 600);
-
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setClock(400000);
   Wire.setTimeOut(3);
   imuOk = imu.begin(Wire);
 
   spi.begin(PIN_SCK, PIN_MISO, PIN_MOSI, PIN_RADIO_CS);
-  int16_t st = radio.begin(clampChannelKhz(DEFAULT_CHANNELS_KHZ[0]) / 1000.0f, BITRATE_KBPS, FREQ_DEV_KHZ, RX_BW_KHZ, 10,
-                           PREAMBLE_BITS);
+  int16_t st = rfBegin(radio, DEFAULT_CHANNELS_KHZ[0], NET_ID);
   radioOk = st == RADIOLIB_ERR_NONE;
-  if (radioOk) {
-    uint8_t sw[4];
-    syncWord(NET_ID, sw);
-    radio.setOutputPower(TX_POWER_DBM, true);
-    radio.setDataShaping(RADIOLIB_SHAPING_0_5);
-    radio.setEncoding(RADIOLIB_ENCODING_WHITENING);
-    radio.setCrcFiltering(true);
-    radio.variablePacketLengthMode(32);
-    radio.setSyncWord(sw, 4);
-    radio.setDio0Action(onRadio);
-  }
+  if (radioOk) radio.setDio0Action(onRadio);
+
+  // after the radio and sensor are set up, so a low-battery sleep can switch both off properly
+  battMv = readBattery();
+  if (battMv && battMv < CUTOFF_MV) deepSleep(false, 600, "battery low, checking again in 10 minutes");
 
   Serial.printf("\nTWANG controller: sensor %s, radio %s (error %d), network %u, battery %u mV\n", imu.name(),
                 radioOk ? "RFM69 ok" : "NOT FOUND", st, NET_ID, battMv);
@@ -137,13 +154,18 @@ void setup() {
     // nothing useful to do without a radio: say so with a long buzz, then sleep
     buzz(600);
     delay(600);
-    deepSleep(true, 0);
+    deepSleep(true, 0, "no radio found");
   }
 
   hunter.reset(millis());
   lastMotionMs = wokeAt = millis();
   nextSampleUs = nextTxUs = micros();
-  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_GPIO) buzz(30);  // "I'm awake"
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+  bool motionWoke = esp_sleep_get_wakeup_causes() & (1UL << ESP_SLEEP_WAKEUP_GPIO);
+#else
+  bool motionWoke = esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_GPIO;
+#endif
+  if (motionWoke) buzz(30);  // "I'm awake"
 }
 
 static void sampleImu() {
@@ -207,7 +229,7 @@ static void onDownlink(uint32_t nowMs) {
   hunter.onDownlink(d, nowMs);
   if (hunter.channel != before) tune(hunter.channel);
   if (d.haptic4ms) buzz((uint16_t)d.haptic4ms * 4);
-  if (d.flags & DF_SLEEP) deepSleep(true, 0);
+  if (d.flags & DF_SLEEP) deepSleep(true, 0, "the main unit asked; move the spring to wake");
 }
 
 void loop() {
@@ -270,10 +292,12 @@ void loop() {
     if (battMv && battMv < CUTOFF_MV) {
       buzz(80);
       delay(200);
-      deepSleep(false, 600);
+      deepSleep(false, 600, "battery low, checking again in 10 minutes");
     }
   }
-  if (imuOk && nowMs - lastMotionMs > (uint32_t)SLEEP_AFTER_S * 1000) deepSleep(true, 0);
+  if (imuOk && nowMs - lastMotionMs > (uint32_t)SLEEP_AFTER_S * 1000) deepSleep(true, 0, "idle; move the spring to wake");
+  // no sensor (unplugged or a broken wire): don't stream zeros until the battery is flat
+  if (!imuOk && nowMs - wokeAt > (uint32_t)NO_SENSOR_SLEEP_S * 1000) deepSleep(false, NO_SENSOR_RETRY_S, "no motion sensor; looking for it again later");
 
   if (Serial && nowMs - statsAt > 2000) {
     statsAt = nowMs;

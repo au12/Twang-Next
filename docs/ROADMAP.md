@@ -4,16 +4,19 @@ The software is done enough to play. What's left is mostly hardware and taste. E
 
 ## What is verified, and what isn't
 
-Verified in this repo:
+Verified in this repo (last full check: November 2026):
 - The engine plays every one of the 53 levels (20 classic, 33 next) to completion with a scripted bot, under AddressSanitizer and UBSan, at strip lengths from 1 to 1000 LEDs. It is deterministic and never gets stuck.
 - Endless mode: 250 generated depths pass the fairness checks; the bot clears 26 of the first 30.
-- Audio renders without clipping or dropped commands; spectrograms of the key sounds look right.
-- The firmware compiles cleanly against ESP32 Arduino core 3.3.12 for both APA102+DAC and WS2812+I2S (1.40 MB of a 1.97 MB app slot, 79 KB static RAM).
+- Audio renders without clipping or dropped commands.
+- The firmware compiles against ESP32 Arduino core 4.0.0 and 3.3.13, for both APA102 + DAC and WS2812 + I2S, with RadioLib 8.0 and 7.4. The controller compiles for the XIAO ESP32-C3 on the same combinations.
+- The wireless protocol (packets, loss tracking, channel changes, hunting) is unit tested, including jammed and lossy channels.
 - The web UI works in a headless browser in both simulator and device mode; device mode was tested against the virtual device, which speaks the firmware's API.
+- Every pin and part was checked against its datasheet or maker's guide: the ESP32-C3's boot-strapping pins, the Adafruit RFM69HCW and LSM6DSOX breakouts, the TP4056 board and the stock TWANG32 schematic.
 
 Not verified, because it needs the board:
-- Real-world timing: frame rate with your strip, audio task scheduling alongside Wi-Fi, joystick feel.
+- Real-world timing: frame rate with your strip, audio alongside Wi-Fi, joystick feel.
 - The DAC continuous driver and MAX98357A output on real hardware.
+- Radio range and battery life in your house.
 - The captive portal on your phone.
 
 Expect one evening of bring-up fixes. The serial console (`?`) and Setup → System show what's going on.
@@ -41,7 +44,7 @@ If the strip shows wrong colours, change `LED_COLOR_ORDER` in `config.h` and bui
 
 Goal: you can change code and ship it to the device wirelessly.
 
-1. Install Arduino IDE 2 (or `arduino-cli`) with ESP32 core 3.x and the three libraries in the README. Compile once over USB.
+1. Install Arduino IDE 2 (or `arduino-cli`) with the ESP32 core (3.x or 4.x) and the four libraries in the README. Compile once over USB.
 2. After that, update from the browser (**Setup → Update firmware**) or with `pio run -e twang32-ota -t upload`. The USB cable can stay in the drawer.
 3. Add your home Wi-Fi in Setup so TWANG is also at http://twang.local.
 4. Optional: run `node tools/virtual-device.mjs` on the Unraid box (or anywhere) for level design without the strip powered.
@@ -58,7 +61,7 @@ Goal: the music sounds like it does in the browser.
 
 Goal: the spring becomes a battery-powered wireless controller.
 
-1. Parts: a Seeed XIAO ESP32-C3, an Adafruit LSM6DSOX, two Adafruit RFM69HCW 915 MHz breakouts, a 1000–2000 mAh LiPo, a switch, and optionally a vibration motor module. The list and wiring are in [CONTROLLER.md](CONTROLLER.md).
+1. Parts: a Seeed XIAO ESP32-C3, an Adafruit LSM6DSOX, two Adafruit RFM69HCW 915 MHz breakouts, a 2000 mAh LiPo, a USB-C TP4056 charger board, a switch, and optionally a vibration motor module. The list and wiring are in [CONTROLLER.md](CONTROLLER.md); the [build guide](https://raw.githack.com/au12/Twang-Next/main/docs/build-guide.html) walks through it step by step.
 2. Wire the receiver onto the main unit first and check its serial log says the radio is ready.
 3. Build the controller, flash it, and confirm both ends see each other: the controller's serial monitor says `linked`, and Setup → Wireless controller says "Connected".
 4. Calibrate, pick the tilt axis, set twang sensitivity, then play a few levels and compare the feel with the wire.
@@ -86,7 +89,7 @@ Goal: something people walk up to and play.
 
 In rough order of fun per hour:
 
-1. **Two-player versus.** Two springs (the second MPU6050 at I2C address 0x69 with AD0 high), one strip, players start at opposite ends. The engine already handles enemies from both directions.
+1. **Two-player versus.** Two springs (a second wireless controller with its own network ID, or a second wired sensor at the other I2C address), one strip, players start at opposite ends. The engine already handles enemies from both directions.
 2. **Leaderboard screen.** A phone or old tablet on the wall showing Stats at http://twang.local.
 3. **Daily seed.** Endless mode with a seed from the date, so everyone plays the same run that day.
 4. **Pass-the-spring party mode.** One life each, the score bar after each death, highest depth wins.

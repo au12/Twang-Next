@@ -8,7 +8,7 @@ int settingsApplyJson(Settings& s, const char* json, size_t len) {
   JsonReader r(json, len);
   int n = 0;
   char k[24];
-  if (!r.beginObject()) return 0;
+  if (!r.beginObject()) return -1;
   auto num = [&](long lo, long hi, long cur) -> long { return constrain((long)r.asInt((int)cur), lo, hi); };
   auto str = [&](char* dst, size_t cap) {
     if (r.peek() == JsonReader::T_STRING) r.readString(dst, (int)cap);

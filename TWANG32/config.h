@@ -6,7 +6,8 @@
   is set from the web page at http://192.168.4.1 and saved on the device.
 
   Defaults match the stock TWANG32 board by Bart Dring:
-    APA102 strip on 16/17, MPU6050 on I2C 21/22, PAM8403 amp on DAC GPIO25.
+    APA102 strip on 16/17, motion sensor on I2C 21/22, PAM8403 amp on DAC GPIO25.
+  The optional wireless receiver and I2S amp use pins the stock board leaves free.
 */
 #pragma once
 
@@ -44,12 +45,14 @@
 // ------------------------------------------------------------------ wired motion sensor (optional)
 // An LSM6DSOX (recommended) or MPU6050 at the tip of the spring, on I2C. Detected
 // automatically; leave it unplugged if you use the wireless controller.
+// Power an Adafruit LSM6DSOX from 3.3 V, not from the stock board's 5 V sensor terminal:
+// its I2C pull-ups go to its VIN, and the ESP32's pins are not 5 V tolerant.
 #define I2C_SDA_PIN 21
 #define I2C_SCL_PIN 22
 
 // ------------------------------------------------------------------ wireless controller receiver (optional)
-// Adafruit RFM69HCW 915 MHz breakout. Detected automatically at boot; nothing to
-// enable. See docs/CONTROLLER.md for wiring.
+// Adafruit RFM69HCW 915 MHz breakout, powered from 3.3 V. Detected automatically at
+// boot; nothing to enable. See docs/CONTROLLER.md for wiring.
 #define RADIO_SCK_PIN 18
 #define RADIO_MISO_PIN 19
 #define RADIO_MOSI_PIN 23
@@ -67,7 +70,7 @@
 
 #define I2S_BCLK_PIN 26
 #define I2S_LRC_PIN 27
-#define I2S_DOUT_PIN 25
+#define I2S_DOUT_PIN 33  // not 25: on the stock board GPIO25 also feeds the PAM8403
 
 #define AUDIO_SAMPLE_RATE 22050
 

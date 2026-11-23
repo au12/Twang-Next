@@ -3,7 +3,7 @@
 # (Arduino sketches can't include files from outside their own folder.)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-for f in twang_link.h twang_imu.h; do
+for f in twang_link.h twang_imu.h twang_rf69.h; do
   cp TWANG32/src/link/$f controller/TWANGController/$f
 done
 echo "controller headers synced"

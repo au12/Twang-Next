@@ -89,6 +89,17 @@ class TwangImu {
     return ok;
   }
 
+  // Lowest-power state, for a deep sleep that doesn't wake on motion.
+  void powerDown() {
+    if (kind_ == LSM6DSOX) {
+      writeReg(0x5E, 0x00);  // MD1_CFG: no interrupts
+      writeReg(0x11, 0x00);  // CTRL2_G: gyro off
+      writeReg(0x10, 0x00);  // CTRL1_XL: accelerometer off
+    } else if (kind_ == MPU6050) {
+      writeReg(0x6B, 0x40);  // PWR_MGMT_1: sleep
+    }
+  }
+
   Kind kind() const { return kind_; }
   bool present() const { return kind_ != NONE; }
   uint8_t address() const { return addr_; }
@@ -99,6 +110,7 @@ class TwangImu {
     writeReg(0x12, 0x01);  // CTRL3_C: software reset
     delay(15);
     bool ok = writeReg(0x12, 0x44);  // CTRL3_C: block data update, register auto-increment
+    ok &= writeReg(0x18, 0xE2);      // CTRL9_XL: I3C off (as Adafruit's driver does); keeps plain I2C robust
     ok &= writeReg(0x5E, 0x00);      // MD1_CFG: no interrupts while awake
     ok &= writeReg(0x58, 0x00);      // TAP_CFG2
     ok &= writeReg(0x15, 0x00);      // CTRL6_C: high-performance accelerometer

@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "../TWANG32/src/core/tw_game.h"
+#include "../TWANG32/src/core/tw_json.h"
 #include "../TWANG32/src/core/tw_synth.h"
 
 using namespace tw;
@@ -185,6 +186,14 @@ static void testParsing(const std::string& next, const std::string& classic) {
   LevelDef L;
   r = parseLevel(single, strlen(single), L);
   CHECK(r.ok && L.lava[0].left == 500 && L.boss.present && L.music == MUSIC_FURNACE, "single level parse");
+
+  // hostile numbers from the web API must neither hang nor overflow (UBSan watches this)
+  const char* huge = "{\"name\":\"h\",\"player\":1e999999999,\"par\":-99999999999999999999,\"tension\":1e-999999999}";
+  r = parseLevel(huge, strlen(huge), L);
+  CHECK(r.ok, "huge numbers rejected: %s", r.message);
+  JsonReader jr("123456789012345678901234567890", 30);
+  int big = 0;
+  CHECK(jr.readInt(big) && big == 2000000000, "huge int not clamped: %d", big);
 }
 
 static void testEveryLevel(Campaign& C, const char* label) {

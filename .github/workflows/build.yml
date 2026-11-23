@@ -1,5 +1,13 @@
 name: build
 on: [push, pull_request, workflow_dispatch]
+
+# Release binaries are built with a pinned, known-good toolchain so a new library or
+# ESP32 core release can't silently change (or break) what gets published. The
+# "latest" job builds the same code against whatever is newest, as an early warning.
+env:
+  ESP32_CORE: "3.3.13"
+  LIBS: "FastLED@3.10.10 \"ESP Async WebServer@3.12.1\" \"Async TCP@3.6.1\" RadioLib@8.0.0"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,16 +21,23 @@ jobs:
         run: bash wasm/build.sh
       - name: Web UI bundle
         run: python3 web/build.py
-      - name: Install arduino-cli and the ESP32 core
+      - name: Web UI bundle in the firmware matches the sources
+        run: python3 tests/check_web_ui.py
+      - name: Install arduino-cli, ESP32 core ${{ env.ESP32_CORE }} and pinned libraries
         run: |
           curl -fsSL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_64bit.tar.gz | tar xz
           ./arduino-cli config init
           ./arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           ./arduino-cli core update-index
-          ./arduino-cli core install esp32:esp32
-          ./arduino-cli lib install FastLED "ESP Async WebServer" "Async TCP" RadioLib
+          ./arduino-cli core install esp32:esp32@$ESP32_CORE
+          eval ./arduino-cli lib install $LIBS
       - name: Firmware (APA102 + DAC, the stock board)
         run: ./arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs --export-binaries TWANG32
+      - name: Firmware variant (WS2812 + I2S amplifier) compiles
+        run: |
+          mkdir -p variant && cp -r TWANG32 variant/TWANG32
+          sed -i 's|^#define USE_APA102|// #define USE_APA102|; s|^// #define USE_NEOPIXEL|#define USE_NEOPIXEL|; s|^#define AUDIO_OUT_DAC|// #define AUDIO_OUT_DAC|; s|^// #define AUDIO_OUT_I2S|#define AUDIO_OUT_I2S|' variant/TWANG32/config.h
+          ./arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs variant/TWANG32
       - name: Wireless controller (XIAO ESP32-C3)
         run: ./arduino-cli compile -b esp32:esp32:XIAO_ESP32C3 --export-binaries controller/TWANGController
       - uses: actions/upload-artifact@v4
@@ -33,9 +48,9 @@ jobs:
             TWANG32/build/esp32.esp32.esp32/TWANG32.ino.merged.bin
             controller/TWANGController/build/esp32.esp32.XIAO_ESP32C3/TWANGController.ino.merged.bin
             build/web/index.html
-      # Bump VERSION on main and this publishes release v<version> with the firmware, controller
-      # and web UI builds attached. Notes come from CHANGELOG.md ("## <version>") or GitHub's
-      # generated notes.
+      # Bump VERSION (and TWANG_VERSION in TWANG32/src/app/app.h) on main and this publishes
+      # release v<version> with the firmware, controller and web UI builds attached. Notes
+      # come from CHANGELOG.md ("## <version>") or GitHub's generated notes.
       - name: Publish release if the version is new
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
@@ -61,3 +76,23 @@ jobs:
           cp controller/TWANGController/build/esp32.esp32.XIAO_ESP32C3/TWANGController.ino.merged.bin "release/TWANG-Next-$version-controller-merged.bin"
           cp build/web/index.html "release/TWANG-Next-$version-web.html"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag" "${notes[@]}" release/*
+
+  latest:
+    # Early warning only: the newest ESP32 core and libraries. A failure here doesn't block
+    # anything, but it means the next pin bump needs work.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install arduino-cli, the newest ESP32 core and libraries
+        run: |
+          curl -fsSL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_64bit.tar.gz | tar xz
+          ./arduino-cli config init
+          ./arduino-cli config set board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          ./arduino-cli core update-index
+          ./arduino-cli core install esp32:esp32
+          ./arduino-cli lib install FastLED "ESP Async WebServer" "Async TCP" RadioLib
+      - name: Firmware
+        run: ./arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs TWANG32
+      - name: Wireless controller
+        run: ./arduino-cli compile -b esp32:esp32:XIAO_ESP32C3 controller/TWANGController

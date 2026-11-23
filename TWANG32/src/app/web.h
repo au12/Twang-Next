@@ -8,4 +8,6 @@ void begin();
 void loop(uint32_t nowMs);
 void event(const tw::Event& e);
 String apIp();
+// Cancel a browser firmware upload that stopped arriving.
+void abortUpdate();
 }  // namespace web

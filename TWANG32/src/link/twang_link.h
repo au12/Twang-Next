@@ -7,7 +7,7 @@
   Portable C++ (no Arduino), so the protocol logic is unit tested natively.
 
   Radio: RFM69HCW, GFSK 250 kbps, 125 kHz deviation, fixed frequency in 902-928 MHz
-  at -2 dBm (FCC Part 15.249 low-power, no hopping required).
+  at -2 dBm, the module's minimum (FCC Part 15.249 field-strength class: no hopping).
 
   The controller streams its full state ~400 times a second. Nothing on the uplink
   is acknowledged: a lost packet is simply replaced 2.5 ms later, and the gyro peak
@@ -25,10 +25,13 @@ constexpr uint8_t VERSION = 1;
 constexpr uint8_t TYPE_UP = 0x30 | VERSION;
 constexpr uint8_t TYPE_DOWN = 0x50 | VERSION;
 
-constexpr float BITRATE_KBPS = 250.0f;
-constexpr float FREQ_DEV_KHZ = 125.0f;
-constexpr float RX_BW_KHZ = 500.0f;
-constexpr int8_t TX_POWER_DBM = -2;   // RFM69HCW minimum; keeps us inside Part 15.249 limits
+constexpr uint32_t BITRATE_BPS = 250000;
+constexpr uint32_t FREQ_DEV_HZ = 125000;
+// Receiver bandwidth, single sideband as the RFM69 datasheet counts it. Carson's rule
+// needs deviation + bitrate/2 = 250 kHz, plus room for two crystals up to 20 ppm apart
+// (about 37 kHz at 925 MHz): 400 kHz is the next step up with margin.
+constexpr uint32_t RX_BW_SSB_HZ = 400000;
+constexpr int8_t TX_POWER_DBM = -2;   // RFM69HCW minimum (its PA_BOOST path can't go lower)
 constexpr uint8_t PREAMBLE_BITS = 32;
 
 constexpr int NUM_CHANNELS = 3;

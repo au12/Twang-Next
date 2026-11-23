@@ -1,13 +1,18 @@
 // TWANG Next - firmware application: wires the portable engine to the hardware and the web UI.
 #pragma once
 #include <Arduino.h>
-#include <FastLED.h>
 #include "../../config.h"
+// FastLED's ESP32 SPI driver sends each APA102 frame from one DMA buffer, 4096 bytes by
+// default. A full-length frame (start, 4 bytes per LED, end clocks) is slightly bigger.
+#ifndef FL_ESP32_SPI_DMA_BUFFER_BYTES
+#define FL_ESP32_SPI_DMA_BUFFER_BYTES (4 + 4 * MAX_LEDS + (MAX_LEDS / 32 + 1) * 4 + 60)
+#endif
+#include <FastLED.h>
 #include "../core/tw_game.h"
 #include "../core/tw_synth.h"
 #include "settings.h"
 
-#define TWANG_VERSION "next-2026.10b"
+#define TWANG_VERSION "0.1.0"  // keep equal to the VERSION file (tests/run.sh checks)
 
 namespace twapp {
 

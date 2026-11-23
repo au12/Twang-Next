@@ -100,7 +100,10 @@ bool JsonReader::readNumber(float& out) {
     bool eneg = false;
     if (cur() == '-') { eneg = true; i_++; } else if (cur() == '+') i_++;
     int e = 0;
-    while (cur() >= '0' && cur() <= '9') { e = e * 10 + (cur() - '0'); i_++; }
+    while (cur() >= '0' && cur() <= '9') {
+      if (e < 100) e = e * 10 + (cur() - '0');  // "1e999999999" must not overflow or spin
+      i_++;
+    }
     while (e-- > 0) v = eneg ? v / 10.0 : v * 10.0;
   }
   out = (float)(neg ? -v : v);
@@ -110,6 +113,8 @@ bool JsonReader::readNumber(float& out) {
 bool JsonReader::readInt(int& out) {
   float f;
   if (!readNumber(f)) return false;
+  if (f > 2.0e9f) f = 2.0e9f;  // converting an out-of-range float to int is undefined
+  if (f < -2.0e9f) f = -2.0e9f;
   out = (int)(f < 0 ? f - 0.5f : f + 0.5f);
   return true;
 }

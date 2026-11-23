@@ -6,9 +6,9 @@
   Robin Baumgarten's Line Wobbler. ESP32 port (TWANG32) by Bart Dring.
   License: Creative Commons 4.0 Attribution - Share Alike.
 
-  Board:     ESP32 Dev Module (or NodeMCU-32S), ESP32 Arduino core 3.x
+  Board:     ESP32 Dev Module (or NodeMCU-32S), ESP32 Arduino core 3.x or 4.x
   Partition: Minimal SPIFFS (1.9MB APP with OTA / 190KB SPIFFS)
-  Libraries: FastLED, ESPAsyncWebServer + AsyncTCP (both by ESP32Async)
+  Libraries: FastLED, ESPAsyncWebServer + AsyncTCP (both by ESP32Async), RadioLib 7 or 8
 
   Hardware choices live in config.h. Everything else is configured from the
   web page: join the "TWANG" Wi-Fi (password 12345678) and open http://192.168.4.1

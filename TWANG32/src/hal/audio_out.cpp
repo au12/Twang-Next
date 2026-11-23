@@ -59,17 +59,21 @@ static I2SClass s_i2s;
 
 static void task(void*) {
   static int16_t pcm[BLOCK];
+  static int16_t stereo[BLOCK * 2];
   for (;;) {
     s_synth->render(pcm, BLOCK);
-    size_t w = s_i2s.write((const uint8_t*)pcm, sizeof(pcm));
-    if (w < sizeof(pcm)) s_underruns++;
+    // Same sample on both channels. In mono mode the ESP32 only fills the left slot, and a
+    // MAX98357A in its default (L+R)/2 mode would then play everything 6 dB quieter.
+    for (int i = 0; i < BLOCK; i++) stereo[2 * i] = stereo[2 * i + 1] = pcm[i];
+    size_t w = s_i2s.write((const uint8_t*)stereo, sizeof(stereo));
+    if (w < sizeof(stereo)) s_underruns++;
   }
 }
 
 bool begin(tw::Synth* synth, int rate) {
   s_synth = synth;
   s_i2s.setPins(I2S_BCLK_PIN, I2S_LRC_PIN, I2S_DOUT_PIN);
-  if (!s_i2s.begin(I2S_MODE_STD, rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO)) return false;
+  if (!s_i2s.begin(I2S_MODE_STD, rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO)) return false;
   xTaskCreatePinnedToCore(task, "audio", 4096, nullptr, 5, nullptr, 0);
   return true;
 }

@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TWANG Next Build Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Nasalization";src:url(data:font/woff2;base64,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) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* Layout: one 900px column. Header with a live LED strip, then reference (overview, pins, parts), then numbered build steps filtered by the reader's build path, then troubleshooting. */
+  --bg:#F2F3F6; --surface:#FFFFFF; --surface-2:#F6F7FA; --ink:#14161C; --muted:#585E70;
+  --line:#D9DCE4; --line-strong:#B0B5C3;
+  --accent:#12813C; --accent-soft:#E0F2E6; --accent-ink:#0B5A29; --on-accent:#FFFFFF;
+  --good:#12813C; --good-soft:#E0F2E6;
+  --warn:#9A5A06; --warn-soft:#FBF0DD;
+  --danger:#B42318; --danger-soft:#FCEAE8;
+  --led-off:#C9CCD6; --led-player:#19B34F; --led-enemy:#E5484D; --led-exit:#3E7BFA; --strip:#20232B;
+  --w-5v:#D63B3B; --w-3v3:#DD7410; --w-gnd:#2A2E37; --w-data:#2D6BDB; --w-clk:#B98C00; --w-cs:#8250E8;
+  --w-miso:#0E8F83; --w-irq:#D2408A; --w-rst:#8A6646; --w-sig:#6F7686; --w-ant:#6F7686;
+  --font-display:"Nasalization","Archivo",system-ui,sans-serif;
+  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111217; --surface:#191B22; --surface-2:#1F222A; --ink:#E8EAF0; --muted:#9DA3B3;
+    --line:#2B2F39; --line-strong:#464B58;
+    --accent:#3FD672; --accent-soft:#15301F; --accent-ink:#93EEB2; --on-accent:#07130B;
+    --good:#3FD672; --good-soft:#15301F;
+    --warn:#F0A64F; --warn-soft:#352610;
+    --danger:#F47E73; --danger-soft:#3A1916;
+    --led-off:#2A2D36; --led-player:#3FE57A; --led-enemy:#FF5A5F; --led-exit:#5B91FF; --strip:#0B0C10;
+    --w-5v:#F06A6A; --w-3v3:#F59A42; --w-gnd:#A8AEBC; --w-data:#6C9DF2; --w-clk:#EFC64A; --w-cs:#AE90FA;
+    --w-miso:#3FCABD; --w-irq:#F27AB4; --w-rst:#C99E79; --w-sig:#8E95A5; --w-ant:#8E95A5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111217; --surface:#191B22; --surface-2:#1F222A; --ink:#E8EAF0; --muted:#9DA3B3;
+  --line:#2B2F39; --line-strong:#464B58;
+  --accent:#3FD672; --accent-soft:#15301F; --accent-ink:#93EEB2; --on-accent:#07130B;
+  --good:#3FD672; --good-soft:#15301F;
+  --warn:#F0A64F; --warn-soft:#352610;
+  --danger:#F47E73; --danger-soft:#3A1916;
+  --led-off:#2A2D36; --led-player:#3FE57A; --led-enemy:#FF5A5F; --led-exit:#5B91FF; --strip:#0B0C10;
+  --w-5v:#F06A6A; --w-3v3:#F59A42; --w-gnd:#A8AEBC; --w-data:#6C9DF2; --w-clk:#EFC64A; --w-cs:#AE90FA;
+  --w-miso:#3FCABD; --w-irq:#F27AB4; --w-rst:#C99E79; --w-sig:#8E95A5; --w-ant:#8E95A5;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;padding-block:36px 72px}
+a{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:.01em}
+h2{font-size:26px;font-weight:650;font-variation-settings:"wdth" 82;margin:52px 0 14px;letter-spacing:-.005em}
+h3{font-size:20px;font-weight:650;font-variation-settings:"wdth" 85}
+p{margin:0}
+.kicker{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px}
+.lede{color:var(--muted);max-width:64ch;margin-top:14px;font-size:17.5px}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.grid2{grid-template-columns:1fr}}
+
+/* the LED strip in the header */
+.strip{margin-top:26px;background:var(--strip);border-radius:8px;padding:12px 14px;overflow:hidden;position:relative}
+.strip-leds{display:grid;grid-template-columns:repeat(48,1fr);gap:4px}
+.strip-leds i{display:block;aspect-ratio:1;border-radius:50%;background:var(--led-off);max-width:100%}
+.strip-leds i.p{background:var(--led-player);box-shadow:0 0 10px 2px var(--led-player)}
+.strip-leds i.e{background:var(--led-enemy);box-shadow:0 0 10px 2px var(--led-enemy)}
+.strip-leds i.x{background:var(--led-exit);box-shadow:0 0 10px 2px var(--led-exit)}
+.strip-cap{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#9DA3B3;margin-top:8px;gap:8px;flex-wrap:wrap}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13.5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.chip b{font-weight:650}
+
+/* build path chooser */
+.path{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.path{grid-template-columns:1fr}}
+.path fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px 16px;margin:0;min-width:0}
+.path legend{font-size:13px;color:var(--muted);padding:0 6px;font-weight:600;letter-spacing:.02em}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{flex:1 1 150px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px 11px;cursor:pointer;background:var(--surface-2)}
+.seg label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.seg input{accent-color:var(--accent);margin-top:4px;flex:none}
+.seg b{display:block;font-weight:650;font-size:15px}
+.seg span{font-size:13px;color:var(--muted);line-height:1.4}
+
+.progress{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden;max-width:340px}
+.bar span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:14px;height:100%}
+.toc a:hover{border-color:var(--line-strong)}
+.toc .n{font-family:var(--font-mono);font-size:12px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);flex:none}
+.toc a.done .n{background:var(--good);color:var(--on-accent)}
+
+/* diagrams */
+.diagram{overflow-x:auto;margin:4px -4px 0;-webkit-overflow-scrolling:touch}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.diagram.narrow svg{min-width:520px}
+svg text{font-family:var(--font-body)}
+svg .t{font-size:14px;font-weight:600;fill:var(--ink)}
+svg .s{font-size:12px;fill:var(--muted)}
+svg .pn{font-family:var(--font-mono);font-size:12px;fill:var(--ink)}
+svg .pm{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+svg .bx{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1}
+svg .bx-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+svg .bx-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1}
+svg .panel{fill:none;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:5 4}
+svg .w{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg .w5{stroke:var(--w-5v)} svg .w33{stroke:var(--w-3v3)} svg .wg{stroke:var(--w-gnd)} svg .wd{stroke:var(--w-data)}
+svg .wc{stroke:var(--w-clk)} svg .wcs{stroke:var(--w-cs)} svg .wmi{stroke:var(--w-miso)} svg .wi{stroke:var(--w-irq)}
+svg .wr{stroke:var(--w-rst)} svg .ws{stroke:var(--w-sig)}
+svg .wa{fill:none;stroke:var(--w-ant);stroke-width:2;stroke-linecap:round}
+svg .arr{fill:none;stroke:var(--accent);stroke-width:1.8}
+svg .radio{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 5}
+svg .lead{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+svg .spring{fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linejoin:round}
+svg .dot{stroke:none}
+svg .res{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+svg .cap{stroke:var(--ink);stroke-width:2.4}
+svg .x{stroke:var(--danger);stroke-width:2.4;stroke-linecap:round}
+svg .led-p{fill:var(--led-player)} svg .led-e{fill:var(--led-enemy)} svg .led-x{fill:var(--led-exit)} svg .led-o{fill:var(--led-off)}
+svg .stripbg{fill:var(--strip)}
+
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:26px;height:0;border-top:3px solid var(--c);display:inline-block}
+
+/* tables */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{white-space:nowrap}
+.pin{font-family:var(--font-mono);font-size:.86em;background:var(--accent-soft);color:var(--accent-ink);padding:1px 6px;border-radius:4px;white-space:nowrap}
+.term{font-family:var(--font-mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--line);padding:0 5px;border-radius:4px;white-space:nowrap}
+.flag{font-size:12px;font-weight:650;color:var(--warn);background:var(--warn-soft);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+code{font-family:var(--font-mono);font-size:.88em}
+
+/* parts */
+.parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.parts label{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}
+.parts label:hover{background:var(--surface-2)}
+.parts input{width:18px;height:18px;margin-top:3px;accent-color:var(--good);flex:none}
+.parts .qty{font-family:var(--font-mono);font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.parts .note{display:block;font-size:13.5px;color:var(--muted)}
+.parts input:checked + span{color:var(--muted)}
+.parts input:checked + span .what{text-decoration:line-through}
+.parts-h{font-size:15px;font-weight:650;margin:14px 6px 4px;color:var(--muted);letter-spacing:.02em}
+.parts-h:first-child{margin-top:0}
+
+/* steps */
+.part-title{display:flex;align-items:baseline;gap:12px;margin:40px 0 14px}
+.part-title h2{margin:0}
+.part-title .tag{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.steps{display:flex;flex-direction:column;gap:18px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px;scroll-margin-top:16px}
+@media (max-width:540px){.step{grid-template-columns:1fr;gap:10px;padding:18px 16px}}
+.step .num{font-family:var(--font-mono);font-weight:600;font-size:16px;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--on-accent)}
+.step.done{border-color:var(--good)}
+.step.done .num{background:var(--good)}
+.step-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.step .why{color:var(--muted);font-size:15px;margin-top:4px;max-width:64ch}
+.actions{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:7px;max-width:70ch}
+.actions li::marker{font-family:var(--font-mono);color:var(--accent-ink);font-size:14px}
+.done-btn{font:600 13px var(--font-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.done-btn:hover{border-color:var(--accent)}
+.done-btn[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.callout{border-left:3px solid var(--c);background:var(--bg-c);padding:10px 14px;font-size:15px;max-width:74ch}
+.callout b{font-weight:650}
+.callout.tip{--c:var(--accent);--bg-c:var(--accent-soft)}
+.callout.warn{--c:var(--warn);--bg-c:var(--warn-soft)}
+.callout.danger{--c:var(--danger);--bg-c:var(--danger-soft)}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;align-items:baseline}
+.meter .r{font-family:var(--font-mono);font-weight:600;white-space:nowrap}
+details{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:0 14px}
+details[open]{padding-bottom:14px}
+summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:15px}
+details .actions{margin-top:4px}
+pre{margin:8px 0 0;background:var(--strip);color:#E8EAF0;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--font-mono)}
+.copy-row{display:flex;gap:8px;align-items:flex-start}
+.copy-row pre{flex:1;min-width:0}
+.copy{font:600 12px var(--font-body);margin-top:8px;padding:6px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+[hidden]{display:none!important}
+.vlabel{font-size:12.5px;font-weight:650;color:var(--accent-ink);letter-spacing:.03em;text-transform:uppercase}
+footer{margin-top:52px;font-size:13.5px;color:var(--muted);max-width:74ch}
+@media (prefers-reduced-motion: reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" style="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <div class="kicker">TWANG Next &middot; ESP32 &middot; 925 MHz wireless spring</div>
+  <h1>Build TWANG Next</h1>
+  <p class="lede">A dungeon crawler on a strip of LEDs, played by bending and flicking a doorstop spring. This guide takes you from a pile of parts to a game on the wall: the main unit that runs the game, and the battery-powered wireless spring if you want one.</p>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-leds" id="leds"></div>
+    <div class="strip-cap"><span>you: green</span><span>enemy: red, twang it</span><span>exit: blue</span></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip"><b id="chip-steps">13</b> steps for your build</span>
+    <span class="chip">Main unit: about <b>1 evening</b></span>
+    <span class="chip">Wireless spring: about <b>1 weekend</b></span>
+    <span class="chip">Firmware <b>0.1.0</b></span>
+  </div>
+
+  <div class="path" role="group" aria-label="Your build">
+    <fieldset>
+      <legend>Main unit</legend>
+      <div class="seg">
+        <label><input type="radio" name="main" id="main-board" value="board" checked><span><b>TWANG32 board</b><span>Bart Dring's PCB or kit</span></span></label>
+        <label><input type="radio" name="main" id="main-own" value="own"><span><b>My own ESP32</b><span>a dev board and loose parts</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Spring</legend>
+      <div class="seg">
+        <label><input type="radio" name="spring" id="spring-wireless" value="wireless" checked><span><b>Wireless</b><span>battery, 925 MHz radio</span></span></label>
+        <label><input type="radio" name="spring" id="spring-wired" value="wired"><span><b>Wired</b><span>a cable to the main unit</span></span></label>
+      </div>
+    </fieldset>
+  </div>
+  <p class="small muted" style="margin-top:10px">Your choice filters the parts list and the steps below. It's remembered in this browser.</p>
+
+  <div class="progress" aria-live="polite">
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <span id="progress-text">0 of 13 steps done</span>
+  </div>
+  <ol class="toc" id="toc"></ol>
+</header>
+
+<h2 id="before">Before you start</h2>
+<div class="stack">
+  <div class="callout danger"><b>LiPo batteries can catch fire if shorted or reversed.</b> Use a cell with a built-in protection board, check the polarity of every battery lead with a meter before it touches a charger, and keep bare battery wires apart while you work.</div>
+  <div class="callout warn"><b>The ESP32 and the XIAO are 3.3 V parts.</b> Their pins are not 5 V tolerant. The radios and the motion sensor get their power from a <span class="pin">3V3</span> pin, never from 5 V, so nothing ever drives 5 V into a pin.</div>
+  <div class="callout warn"><b>Never run the LED strip from a USB port.</b> 144 LEDs at full white draw over 8 A. The strip always gets its own 5 V supply, and the game's power limit (default 2.5 A) keeps it in budget.</div>
+  <div class="callout tip">Unplug power whenever you solder or move a wire. Plug back in only for the checks a step asks for.</div>
+</div>
+
+<h2 id="how">How it fits together</h2>
+<div class="card stack">
+  <div class="diagram">
+    <svg viewBox="0 0 760 322" role="img" aria-labelledby="ov-t ov-d">
+      <title id="ov-t">How the pieces connect</title>
+      <desc id="ov-d">On the left, the wireless controller: a motion sensor at the tip of the spring, wired down to a XIAO ESP32-C3 in the base, with a battery and a 925 MHz radio. The radio sends the spring's movement 400 times a second to a matching radio on the main unit. On the right, the main unit: an ESP32 runs the game, drives the LED strip and the amplifier and speaker, and serves the web app to your phone over Wi-Fi.</desc>
+      <rect class="panel" x="16" y="40" width="310" height="272" rx="12"/>
+      <text class="t" x="32" y="30">Wireless controller</text>
+      <rect class="panel" x="434" y="40" width="310" height="272" rx="12"/>
+      <text class="t" x="450" y="30">Main unit</text>
+
+      <rect class="bx" x="36" y="62" width="130" height="52" rx="8"/>
+      <text class="t" x="101" y="83" text-anchor="middle" dominant-baseline="central">LSM6DSOX</text>
+      <text class="s" x="101" y="101" text-anchor="middle" dominant-baseline="central">at the spring tip</text>
+      <path class="spring" d="M126 114 l-10 8 l20 8 l-20 8 l20 8 l-20 8 l20 8 l-20 8 l20 8 l-20 8 l20 8 l-20 8 l20 8 l-20 8 l20 8 l-20 8 l10 8 L126 250"/>
+      <line class="ws w" x1="52" y1="114" x2="52" y2="250" style="stroke-width:1.6"/>
+      <text class="s" x="60" y="182">5 wires</text>
+      <text class="s" x="144" y="182">spring</text>
+      <rect class="bx" x="206" y="62" width="110" height="52" rx="8"/>
+      <text class="t" x="261" y="83" text-anchor="middle" dominant-baseline="central">Battery</text>
+      <text class="s" x="261" y="101" text-anchor="middle" dominant-baseline="central">LiPo + charger</text>
+      <path class="arr" d="M261 114 V226 H148 V246" marker-end="url(#arr)"/>
+      <rect class="bx-acc" x="36" y="250" width="130" height="52" rx="8"/>
+      <text class="t" x="101" y="271" text-anchor="middle" dominant-baseline="central">XIAO ESP32-C3</text>
+      <text class="s" x="101" y="289" text-anchor="middle" dominant-baseline="central">reads the spring</text>
+      <rect class="bx" x="206" y="250" width="110" height="52" rx="8"/>
+      <text class="t" x="261" y="271" text-anchor="middle" dominant-baseline="central">RFM69HCW</text>
+      <text class="s" x="261" y="289" text-anchor="middle" dominant-baseline="central">radio</text>
+      <line class="arr" x1="166" y1="276" x2="202" y2="276" marker-end="url(#arr)"/>
+
+      <line class="radio" x1="316" y1="276" x2="450" y2="276" marker-end="url(#arr)"/>
+      <text class="s" x="383" y="266" text-anchor="middle">925 MHz</text>
+      <text class="s" x="383" y="294" text-anchor="middle">400 updates/s</text>
+
+      <rect class="bx" x="334" y="150" width="92" height="56" rx="10"/>
+      <text class="t" x="380" y="171" text-anchor="middle" dominant-baseline="central">Your phone</text>
+      <text class="s" x="380" y="189" text-anchor="middle" dominant-baseline="central">web app</text>
+      <line class="arr" x1="426" y1="178" x2="525" y2="178" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text class="s" x="478" y="170" text-anchor="middle">Wi-Fi</text>
+
+      <rect class="stripbg" x="454" y="62" width="270" height="42" rx="6"/>
+      <g id="ov-leds"></g>
+      <text class="s" x="589" y="122" text-anchor="middle">LED strip (APA102)</text>
+      <rect class="bx-acc" x="529" y="150" width="120" height="56" rx="8"/>
+      <text class="t" x="589" y="171" text-anchor="middle" dominant-baseline="central">ESP32</text>
+      <text class="s" x="589" y="189" text-anchor="middle" dominant-baseline="central">runs the game</text>
+      <line class="arr" x1="589" y1="150" x2="589" y2="130" marker-end="url(#arr)"/>
+      <rect class="bx" x="454" y="250" width="110" height="52" rx="8"/>
+      <text class="t" x="509" y="271" text-anchor="middle" dominant-baseline="central">RFM69HCW</text>
+      <text class="s" x="509" y="289" text-anchor="middle" dominant-baseline="central">receiver</text>
+      <line class="arr" x1="548" y1="250" x2="548" y2="210" marker-end="url(#arr)"/>
+      <rect class="bx" x="619" y="250" width="110" height="52" rx="8"/>
+      <text class="t" x="674" y="271" text-anchor="middle" dominant-baseline="central">Amp + speaker</text>
+      <text class="s" x="674" y="289" text-anchor="middle" dominant-baseline="central">music and effects</text>
+      <line class="arr" x1="634" y1="206" x2="634" y2="246" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+  <p class="small muted" style="max-width:70ch">The game itself only runs on the main ESP32. The controller just measures the spring and streams it. With a wired spring, the motion sensor connects straight to the main unit instead, and the left half of this picture goes away.</p>
+</div>
+
+<h2 id="reference">Quick reference</h2>
+<div class="stack">
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:10px">Wire colours in the drawings</h3>
+    <div class="key">
+      <span><i class="sw" style="--c:var(--w-5v)"></i>5 V or battery +</span>
+      <span><i class="sw" style="--c:var(--w-3v3)"></i>3.3 V</span>
+      <span><i class="sw" style="--c:var(--w-gnd)"></i>Ground</span>
+      <span><i class="sw" style="--c:var(--w-data)"></i>Data / MOSI / SDA</span>
+      <span><i class="sw" style="--c:var(--w-clk)"></i>Clock / SCK / SCL</span>
+      <span><i class="sw" style="--c:var(--w-miso)"></i>MISO</span>
+      <span><i class="sw" style="--c:var(--w-cs)"></i>Chip select</span>
+      <span><i class="sw" style="--c:var(--w-irq)"></i>Interrupt</span>
+      <span><i class="sw" style="--c:var(--w-rst)"></i>Reset</span>
+    </div>
+    <p class="small muted" style="margin-top:10px">Real wire colours don't matter. Wire by the labels printed on each board.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:6px">Main unit pins (ESP32)</h3>
+    <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>ESP32 pin</th><th>Goes to</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pin">GPIO16</span></td><td>Strip data in (DI)</td><td>Terminal TB1 "Data" on the TWANG32 board</td></tr>
+        <tr><td><span class="pin">GPIO17</span></td><td>Strip clock in (CI)</td><td>TB1 "Clk"</td></tr>
+        <tr><td><span class="pin">GPIO25</span></td><td>Amplifier input</td><td>Through the divider on the board. DAC sound</td></tr>
+        <tr><td><span class="pin">GPIO21</span> / <span class="pin">GPIO22</span></td><td>Wired sensor SDA / SCL</td><td>TB2. Wired spring only</td></tr>
+        <tr><td><span class="pin">3V3</span></td><td>Radio VIN, wired LSM6DSOX VIN</td><td>Never 5 V for these</td></tr>
+        <tr><td><span class="pin">GPIO18</span></td><td>Radio SCK</td><td rowspan="6">Wireless spring only. These pins have no terminal on the TWANG32 board: solder to the ESP32 module's header pins</td></tr>
+        <tr><td><span class="pin">GPIO19</span></td><td>Radio MISO</td></tr>
+        <tr><td><span class="pin">GPIO23</span></td><td>Radio MOSI</td></tr>
+        <tr><td><span class="pin">GPIO5</span></td><td>Radio CS</td></tr>
+        <tr><td><span class="pin">GPIO4</span></td><td>Radio RST</td></tr>
+        <tr><td><span class="pin">GPIO32</span></td><td>Radio G0</td></tr>
+        <tr><td><span class="pin">GPIO26</span> / <span class="pin">27</span> / <span class="pin">33</span></td><td>MAX98357A BCLK / LRC / DIN</td><td>Optional I2S amplifier</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card" data-spring="wireless">
+    <h3 style="font-size:17px;margin-bottom:6px">Controller pins (XIAO ESP32-C3)</h3>
+    <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>XIAO pin</th><th>Goes to</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pin">D0</span></td><td>Middle of the 220k / 220k divider</td><td>Battery voltage</td></tr>
+        <tr><td><span class="pin">D1</span></td><td>LSM6DSOX <span class="term">I1</span></td><td>Motion wakes the controller</td></tr>
+        <tr><td><span class="pin">D2</span></td><td>Radio <span class="term">G0</span></td><td></td></tr>
+        <tr><td><span class="pin">D3</span></td><td>Motor module <span class="term">IN</span></td><td>Optional</td></tr>
+        <tr><td><span class="pin">D4</span></td><td>LSM6DSOX <span class="term">SDA</span></td><td></td></tr>
+        <tr><td><span class="pin">D5</span></td><td>LSM6DSOX <span class="term">SCL</span></td><td></td></tr>
+        <tr><td><span class="pin">D6</span></td><td>Radio <span class="term">CS</span></td><td></td></tr>
+        <tr><td><span class="pin">D7</span></td><td>Radio <span class="term">RST</span></td><td></td></tr>
+        <tr><td><span class="pin">D8</span></td><td>Radio <span class="term">SCK</span></td><td></td></tr>
+        <tr><td><span class="pin">D9</span></td><td>Radio <span class="term">MOSI</span><span class="flag">swapped</span></td><td>The XIAO prints "MISO" here</td></tr>
+        <tr><td><span class="pin">D10</span></td><td>Radio <span class="term">MISO</span><span class="flag">swapped</span></td><td>The XIAO prints "MOSI" here</td></tr>
+        <tr><td><span class="pin">3V3</span></td><td>Sensor, radio and motor power</td><td></td></tr>
+        <tr><td><span class="pin">BAT+</span> / <span class="pin">BAT&minus;</span></td><td>Charger output, through the switch</td><td>Pads on the underside</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small muted" style="margin-top:10px"><b>Why D9 and D10 are swapped:</b> D9 (GPIO9) decides how the chip starts. If it's held low at power-up, the XIAO waits for a firmware upload instead of running the game. The radio drives MISO, so MISO can't sit on D9. The firmware expects exactly this wiring.</p>
+  </div>
+</div>
+
+<h2 id="parts">Parts and tools</h2>
+<div class="card">
+  <ul class="parts" id="parts">
+    <li class="parts-h">Main unit</li>
+    <li data-main="board"><label><input type="checkbox" id="p-board" data-part="board"><span><span class="qty">1&times;</span><span class="what">TWANG32 board or kit</span><span class="note">NodeMCU-32S, PAM8403 amp, terminals and power jack already on it</span></span></label></li>
+    <li data-main="own"><label><input type="checkbox" id="p-esp" data-part="esp"><span><span class="qty">1&times;</span><span class="what">ESP32 dev board with the classic ESP32 chip</span><span class="note">38-pin NodeMCU-32S or ESP32 DevKitC. Not an S2, S3 or C3</span></span></label></li>
+    <li><label><input type="checkbox" id="p-strip" data-part="strip"><span><span class="qty">1&times;</span><span class="what">APA102 (DotStar) LED strip, 144 LEDs or more</span><span class="note">60 or 144 per metre. WS2812B works too, up to 300 LEDs, with a source build</span></span></label></li>
+    <li><label><input type="checkbox" id="p-psu" data-part="psu"><span><span class="qty">1&times;</span><span class="what">5 V power supply, 4 A or more</span><span class="note">4 A suits 144 LEDs. Barrel plug for the TWANG32 board</span></span></label></li>
+    <li><label><input type="checkbox" id="p-spk" data-part="spk"><span><span class="qty">1&times;</span><span class="what">Speaker, 3 W 4 &Omega;, 40&ndash;57 mm</span><span class="note">In a small closed box if you can: the music's drone lives below 150 Hz</span></span></label></li>
+    <li data-main="own"><label><input type="checkbox" id="p-amp" data-part="amp"><span><span class="qty">1&times;</span><span class="what">MAX98357A I2S amplifier board</span><span class="note">Or a PAM8403 module plus a 10 k&Omega; and 1.5 k&Omega; resistor and a 0.47 &micro;F capacitor</span></span></label></li>
+    <li data-main="board"><label><input type="checkbox" id="p-amp2" data-part="amp2"><span><span class="qty">0&ndash;1&times;</span><span class="what">MAX98357A I2S amplifier board (optional upgrade)</span><span class="note">16-bit sound instead of the board's 8-bit DAC</span></span></label></li>
+    <li data-main="own"><label><input type="checkbox" id="p-cap" data-part="cap"><span><span class="qty">1&times;</span><span class="what">1000 &micro;F 10 V capacitor and a 1N5817 diode</span><span class="note">Across the strip's power, and to feed the ESP32 safely</span></span></label></li>
+    <li><label><input type="checkbox" id="p-spring" data-part="spring"><span><span class="qty">1&times;</span><span class="what">Spring doorstop</span><span class="note">The classic 3-inch kind, with a weighted base to screw it into</span></span></label></li>
+    <li data-spring="wired"><label><input type="checkbox" id="p-imu-w" data-part="imuw"><span><span class="qty">1&times;</span><span class="what">Adafruit LSM6DSOX (4438)</span><span class="note">Or a GY-521 MPU6050 board. Plus about 1 m of 4-core flexible cable</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-radio1" data-part="radio1"><span><span class="qty">1&times;</span><span class="what">Adafruit RFM69HCW 915 MHz breakout (3070)</span><span class="note">The receiver on the main unit. The 433 MHz version won't work</span></span></label></li>
+    <li class="parts-h" data-spring="wireless">Wireless controller</li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-xiao" data-part="xiao"><span><span class="qty">1&times;</span><span class="what">Seeed Studio XIAO ESP32-C3</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-radio2" data-part="radio2"><span><span class="qty">1&times;</span><span class="what">Adafruit RFM69HCW 915 MHz breakout (3070)</span><span class="note">The second one, for the controller</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-imu" data-part="imu"><span><span class="qty">1&times;</span><span class="what">Adafruit LSM6DSOX (4438)</span><span class="note">Its wake-on-motion is what lets the controller sleep</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-lipo" data-part="lipo"><span><span class="qty">1&times;</span><span class="what">3.7 V LiPo, 2000 mAh, with protection and a JST lead</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-chg" data-part="chg"><span><span class="qty">1&times;</span><span class="what">USB-C TP4056 charger board with protection</span><span class="note">For example HiLetgo's 1 A board, with B+/B&minus; and OUT+/OUT&minus; pads</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-sw" data-part="sw"><span><span class="qty">1&times;</span><span class="what">Small slide switch</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-res" data-part="res"><span><span class="qty">2&times;</span><span class="what">220 k&Omega; resistors and a 100 nF capacitor</span><span class="note">Battery voltage sensing</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-motor" data-part="motor"><span><span class="qty">0&ndash;1&times;</span><span class="what">Coin vibration motor module, 3&ndash;5 V, with driver</span><span class="note">Optional. You feel deaths, hits and pickups</span></span></label></li>
+    <li data-spring="wireless"><label><input type="checkbox" id="p-ant" data-part="ant"><span><span class="qty">2&times;</span><span class="what">78 mm of solid-core wire</span><span class="note">One antenna for each radio</span></span></label></li>
+    <li><label><input type="checkbox" id="p-wire" data-part="wire"><span><span class="qty">1&times;</span><span class="what">Thin flexible wire and heat-shrink</span><span class="note">Silicone-insulated 26&ndash;30 AWG survives flexing on the spring best</span></span></label></li>
+    <li class="parts-h">Tools</li>
+    <li><label><input type="checkbox" id="p-tools" data-part="tools"><span><span class="qty">&nbsp;</span><span class="what">Soldering iron, multimeter, wire strippers, flush cutters</span></span></label></li>
+    <li><label><input type="checkbox" id="p-pc" data-part="pc"><span><span class="qty">&nbsp;</span><span class="what">A computer with Chrome or Edge, and USB cables</span><span class="note">Micro-USB for a NodeMCU-32S; USB-C for the XIAO. Data cables, not charge-only ones</span></span></label></li>
+  </ul>
+</div>
+
+<!-- ================================================================ STEPS -->
+<div class="part-title"><h2 id="part-a">Software first</h2><span class="tag">no soldering</span></div>
+<div class="steps">
+
+<article class="step" id="step-play" data-title="Play it in your browser">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Play it in your browser</h3><p class="why">Twenty minutes with the same game engine the ESP32 runs. You'll know the levels and the web app before you wire anything.</p></div>
+      <button class="done-btn" type="button" data-done="play" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Download <b>TWANG-Next-0.1.0-web.html</b> from the <a href="https://github.com/au12/Twang-Next/releases/latest" target="_blank" rel="noopener">latest release</a> and open it.</li>
+      <li>Click <b>Campaign</b>. Arrow keys move you; hold Shift to creep. <b>Space</b> twangs. A gamepad works too.</li>
+      <li>Open the <b>Sound</b> tab and play <i>Descent</i>, dragging intensity from 0 to 100. That's the music building as danger gets close.</li>
+      <li>Open <b>Levels</b>, pick a level and drag an enemy along the track. Everything you make here can be loaded onto the real strip later.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="step-flash" data-title="Flash the main ESP32">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Flash the main ESP32</h3><p class="why">Do this before any wiring, with only the USB cable plugged in. If the board can't take firmware, you want to know now.</p></div>
+      <button class="done-btn" type="button" data-done="flash" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Download <b>TWANG-Next-0.1.0-firmware-merged.bin</b> from the <a href="https://github.com/au12/Twang-Next/releases/latest" target="_blank" rel="noopener">latest release</a> (or <code>firmware/twang-next-stock-merged.bin</code> from the repo).</li>
+      <li>Open <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">esptool-js</a> in Chrome or Edge. Plug the ESP32 into the computer.</li>
+      <li>Click <b>Connect</b> and choose the board's serial port. If none appears, install the CP210x USB driver from Silicon Labs and try again.</li>
+      <li>Set <b>Flash Address</b> to <code>0x0</code>, choose the file, and click <b>Program</b>. It takes about a minute.</li>
+      <li>Press the board's <b>EN</b> (reset) button. With the serial console at 115200 baud you'll see <code>TWANG Next 0.1.0</code> and the Wi-Fi name.</li>
+    </ol>
+    <div class="callout warn" data-variant-note><b>The ready-made file fits the stock setup:</b> an APA102 strip and DAC sound into a PAM8403. A WS2812B strip or a MAX98357A amplifier needs a one-line change in <code>TWANG32/config.h</code> and a build from source.</div>
+    <details>
+      <summary>Build from source instead</summary>
+      <ol class="actions">
+        <li>Install <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">Arduino IDE 2</a>. In <b>Boards Manager</b> install <b>esp32 by Espressif</b> (3.3.x is what the releases use).</li>
+        <li>In <b>Library Manager</b> install <b>FastLED</b>, <b>ESP Async WebServer</b> and <b>Async TCP</b> (both by ESP32Async), and <b>RadioLib</b>.</li>
+        <li>Download the repo, open <code>TWANG32/TWANG32.ino</code>, and make your choices in <code>config.h</code>: <code>USE_NEOPIXEL</code> for a WS2812B strip, <code>AUDIO_OUT_I2S</code> for a MAX98357A.</li>
+        <li>Board <b>ESP32 Dev Module</b>, Partition Scheme <b>Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)</b>, then <b>Upload</b>.</li>
+      </ol>
+      <div class="copy-row"><pre id="cmd-build">arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=min_spiffs TWANG32
+arduino-cli upload -b esp32:esp32:esp32:PartitionScheme=min_spiffs -p /dev/ttyUSB0 TWANG32</pre><button class="copy" type="button" data-copy="cmd-build">Copy</button></div>
+    </details>
+  </div>
+</article>
+</div>
+
+<div class="part-title"><h2 id="part-b">The main unit</h2><span class="tag">one evening</span></div>
+<div class="steps">
+
+<article class="step" id="step-strip" data-title="Connect the strip and power">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Connect the strip and power</h3><p class="why">Four wires to the strip: 5 V, ground, data and clock. Use the strip's input end, where the arrows on the strip point away from the wires.</p></div>
+      <button class="done-btn" type="button" data-done="strip" aria-pressed="false">Mark step done</button>
+    </div>
+
+    <div class="variant stack" data-main="board">
+      <span class="vlabel">On the TWANG32 board</span>
+      <div class="diagram">
+        <svg viewBox="0 0 680 236" role="img" aria-labelledby="s3a-t">
+          <title id="s3a-t">The 5 volt supply plugs into the board's barrel jack. Terminal TB1 connects to the strip: Vcc to 5V, Clk to CI, Data to DI, GND to GND.</title>
+          <rect class="bx-acc" x="20" y="24" width="220" height="176" rx="10"/>
+          <text class="t" x="40" y="52">TWANG32 board</text>
+          <text class="s" x="40" y="72">terminal TB1</text>
+          <text class="pn" x="226" y="104" text-anchor="end">Vcc</text>
+          <text class="pn" x="226" y="128" text-anchor="end">Clk</text>
+          <text class="pn" x="226" y="152" text-anchor="end">Data</text>
+          <text class="pn" x="226" y="176" text-anchor="end">GND</text>
+          <rect class="bx" x="40" y="150" width="70" height="40" rx="6"/>
+          <text class="s" x="75" y="170" text-anchor="middle" dominant-baseline="central">jack</text>
+          <rect class="stripbg" x="440" y="84" width="220" height="104" rx="8"/>
+          <text class="pn" x="456" y="104" style="fill:#E8EAF0">5V</text>
+          <text class="pn" x="456" y="128" style="fill:#E8EAF0">CI</text>
+          <text class="pn" x="456" y="152" style="fill:#E8EAF0">DI</text>
+          <text class="pn" x="456" y="176" style="fill:#E8EAF0">GND</text>
+          <circle class="led-p" cx="540" cy="136" r="6"/><circle class="led-o" cx="566" cy="136" r="6"/><circle class="led-o" cx="592" cy="136" r="6"/><circle class="led-e" cx="618" cy="136" r="6"/><circle class="led-x" cx="644" cy="136" r="6"/>
+          <text class="s" x="550" y="72" text-anchor="middle">strip input end</text>
+          <line class="w w5" x1="240" y1="100" x2="440" y2="100"/>
+          <line class="w wc" x1="240" y1="124" x2="440" y2="124"/>
+          <line class="w wd" x1="240" y1="148" x2="440" y2="148"/>
+          <line class="w wg" x1="240" y1="172" x2="440" y2="172"/>
+          <path class="w w5" d="M75 190 V222 H190"/>
+          <text class="s" x="196" y="226">5 V 4 A supply (barrel plug)</text>
+        </svg>
+      </div>
+      <ol class="actions">
+        <li>Strip <b>5V</b> &rarr; TB1 <span class="term">Vcc</span>, <b>CI</b> (clock in) &rarr; <span class="term">Clk</span>, <b>DI</b> (data in) &rarr; <span class="term">Data</span>, <b>GND</b> &rarr; <span class="term">GND</span>.</li>
+        <li>Plug the 5 V supply into the board's jack. Leave the USB cable unplugged for now.</li>
+        <li>Over about 3 A, run the strip's 5 V and GND straight from the supply instead, and keep only clock, data and a ground wire on TB1. The board's jack and traces weren't sized for more.</li>
+      </ol>
+    </div>
+
+    <div class="variant stack" data-main="own">
+      <span class="vlabel">With your own ESP32 board</span>
+      <div class="diagram">
+        <svg viewBox="0 0 680 262" role="img" aria-labelledby="s3b-t">
+          <title id="s3b-t">The 5 volt supply's positive wire goes to the strip's 5V and, through a 1N5817 diode, to the ESP32's 5V pin. Its negative goes to the strip's GND and the ESP32's GND. GPIO16 goes to DI and GPIO17 to CI. A 1000 microfarad capacitor sits across the strip's 5V and GND.</title>
+          <rect class="bx" x="20" y="24" width="140" height="64" rx="8"/>
+          <text class="t" x="90" y="48" text-anchor="middle" dominant-baseline="central">5 V supply</text>
+          <text class="s" x="90" y="68" text-anchor="middle" dominant-baseline="central">4 A or more</text>
+          <rect class="bx-acc" x="20" y="132" width="170" height="116" rx="10"/>
+          <text class="t" x="36" y="156">ESP32 board</text>
+          <text class="pn" x="176" y="184" text-anchor="end">GPIO17</text>
+          <text class="pn" x="176" y="208" text-anchor="end">GPIO16</text>
+          <text class="pn" x="36" y="232">5V</text>
+          <text class="pn" x="176" y="232" text-anchor="end">GND</text>
+          <rect class="stripbg" x="470" y="60" width="190" height="160" rx="8"/>
+          <text class="pn" x="486" y="84" style="fill:#E8EAF0">5V</text>
+          <text class="pn" x="486" y="184" style="fill:#E8EAF0">CI</text>
+          <text class="pn" x="486" y="208" style="fill:#E8EAF0">DI</text>
+          <text class="pn" x="486" y="128" style="fill:#E8EAF0">GND</text>
+          <circle class="led-p" cx="560" cy="156" r="6"/><circle class="led-o" cx="586" cy="156" r="6"/><circle class="led-e" cx="612" cy="156" r="6"/><circle class="led-x" cx="638" cy="156" r="6"/>
+          <path class="w w5" d="M160 40 H452 V80 H470"/>
+          <circle cx="240" cy="40" r="3.5" style="fill:var(--ink)"/>
+          <circle cx="420" cy="40" r="3.5" style="fill:var(--ink)"/>
+          <circle cx="330" cy="124" r="3.5" style="fill:var(--ink)"/>
+          <circle cx="420" cy="124" r="3.5" style="fill:var(--ink)"/>
+          <path class="w wg" d="M160 72 H330 V124 H470"/>
+          <line class="w wc" x1="190" y1="180" x2="470" y2="180"/>
+          <line class="w wd" x1="190" y1="204" x2="470" y2="204"/>
+          <path class="w wg" d="M190 228 H330 V124"/>
+          <path class="w w5" d="M240 40 V96"/>
+          <rect class="bx" x="226" y="96" width="28" height="18" rx="3" style="fill:var(--surface)"/>
+          <rect x="226" y="108" width="28" height="6" style="fill:var(--ink)"/>
+          <path class="w w5" d="M240 114 V124 H60 V220"/>
+          <text class="s" x="262" y="110">1N5817 (band down)</text>
+          <line class="cap" x1="404" y1="62" x2="436" y2="62"/>
+          <line class="cap" x1="404" y1="70" x2="436" y2="70"/>
+          <path class="w w5" d="M420 40 V62"/>
+          <path class="w wg" d="M420 70 V124"/>
+          <text class="s" x="372" y="96">1000 &micro;F</text>
+        </svg>
+      </div>
+      <ol class="actions">
+        <li>Supply + &rarr; strip <b>5V</b>. Supply &minus; &rarr; strip <b>GND</b> and the ESP32's <span class="pin">GND</span>. All grounds must meet.</li>
+        <li><span class="pin">GPIO16</span> &rarr; strip <b>DI</b> (data in). <span class="pin">GPIO17</span> &rarr; strip <b>CI</b> (clock in).</li>
+        <li>Put the 1000 &micro;F capacitor across the strip's 5V and GND, at the strip. Its stripe (&minus;) goes to GND.</li>
+        <li>Feed the ESP32's <span class="pin">5V</span> (or <span class="pin">VIN</span>) pin from the supply through the 1N5817 diode, band toward the ESP32. The diode stops the supply and your computer's USB from fighting when both are connected.</li>
+      </ol>
+    </div>
+    <div class="callout tip">Longer than about 2 m? Feed 5 V and GND into both ends of the strip, or the far end turns brown and pink at high brightness.</div>
+  </div>
+</article>
+
+<article class="step" id="step-sound" data-title="Hook up the sound">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Hook up the sound</h3><p class="why">The music is half of the atmosphere. A proper speaker in a small box makes a bigger difference than anything else in this build.</p></div>
+      <button class="done-btn" type="button" data-done="sound" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="variant stack" data-main="board">
+      <span class="vlabel">On the TWANG32 board</span>
+      <ol class="actions">
+        <li>Screw the speaker's two wires into terminal <span class="term">J2</span> (Speaker L). The board's PAM8403 amp is already wired to the ESP32's DAC.</li>
+        <li>That's all the stock setup needs. The upgrade below gives 16-bit sound and more volume.</li>
+      </ol>
+    </div>
+    <div class="variant stack" data-main="own">
+      <span class="vlabel">With your own ESP32 board</span>
+      <p class="small" style="max-width:70ch">The MAX98357A is the simplest choice: five wires, no extra parts. It needs the source build from step 2 with <code>AUDIO_OUT_I2S</code> turned on. A PAM8403 module works with the ready-made firmware but needs a small resistor divider; open "Using a PAM8403 instead" below.</p>
+    </div>
+    <div class="diagram narrow">
+      <svg viewBox="0 0 620 212" role="img" aria-labelledby="s4-t">
+        <title id="s4-t">MAX98357A wiring: VIN to 5 volts, GND to ground, BCLK to GPIO26, LRC to GPIO27, DIN to GPIO33. The speaker connects to its plus and minus outputs.</title>
+        <rect class="bx-acc" x="20" y="20" width="150" height="176" rx="10"/>
+        <text class="t" x="36" y="44">ESP32</text>
+        <text class="pn" x="156" y="76" text-anchor="end">5V</text>
+        <text class="pn" x="156" y="100" text-anchor="end">GND</text>
+        <text class="pn" x="156" y="124" text-anchor="end">GPIO26</text>
+        <text class="pn" x="156" y="148" text-anchor="end">GPIO27</text>
+        <text class="pn" x="156" y="172" text-anchor="end">GPIO33</text>
+        <rect class="bx" x="330" y="20" width="150" height="176" rx="10"/>
+        <text class="t" x="346" y="44">MAX98357A</text>
+        <text class="pn" x="346" y="76">VIN</text>
+        <text class="pn" x="346" y="100">GND</text>
+        <text class="pn" x="346" y="124">BCLK</text>
+        <text class="pn" x="346" y="148">LRC</text>
+        <text class="pn" x="346" y="172">DIN</text>
+        <text class="pn" x="466" y="100" text-anchor="end">+</text>
+        <text class="pn" x="466" y="148" text-anchor="end">&minus;</text>
+        <line class="w w5" x1="170" y1="72" x2="330" y2="72"/>
+        <line class="w wg" x1="170" y1="96" x2="330" y2="96"/>
+        <line class="w wc" x1="170" y1="120" x2="330" y2="120"/>
+        <line class="w ws" x1="170" y1="144" x2="330" y2="144"/>
+        <line class="w wd" x1="170" y1="168" x2="330" y2="168"/>
+        <path class="w ws" d="M480 96 H540 V110"/>
+        <path class="w ws" d="M480 144 H540 V130"/>
+        <rect class="bx" x="520" y="108" width="40" height="26" rx="4"/>
+        <path d="M560 108 L596 88 V154 L560 134 Z" class="bx"/>
+        <text class="s" x="578" y="176" text-anchor="middle">4 &Omega; speaker</text>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li>MAX98357A <b>VIN</b> &rarr; 5 V, <b>GND</b> &rarr; GND, <b>BCLK</b> &rarr; <span class="pin">GPIO26</span>, <b>LRC</b> &rarr; <span class="pin">GPIO27</span>, <b>DIN</b> &rarr; <span class="pin">GPIO33</span>. Leave <b>GAIN</b> and <b>SD</b> unconnected.</li>
+      <li>Speaker to the amp's <b>+</b> and <b>&minus;</b>. Neither speaker wire goes to ground.</li>
+      <li>In <code>config.h</code>, comment out <code>AUDIO_OUT_DAC</code>, enable <code>AUDIO_OUT_I2S</code>, and upload (step 2's "Build from source").</li>
+    </ol>
+    <div class="callout tip" data-main="board">On the TWANG32 board, DIN goes to GPIO33 rather than GPIO25 because GPIO25 also feeds the board's PAM8403, which would amplify the digital signal as noise.</div>
+    <details data-main="own">
+      <summary>Using a PAM8403 module instead</summary>
+      <ol class="actions">
+        <li><span class="pin">GPIO25</span> &rarr; 10 k&Omega; &rarr; a junction. From the junction, 1.5 k&Omega; to GND. That brings the DAC's 3.3 V swing down to about 0.4 V.</li>
+        <li>From the junction, a 0.47 &micro;F capacitor to the PAM8403's <b>L</b> input. Its <b>&perp;</b> (ground) input to GND.</li>
+        <li>PAM8403 <b>5V</b> and <b>GND</b> to the supply. Speaker on <b>L+</b> and <b>L&minus;</b>.</li>
+        <li>This matches the stock board, so the ready-made firmware works as is.</li>
+      </ol>
+    </details>
+  </div>
+</article>
+
+<article class="step" id="step-wired" data-title="Put the sensor on the spring" data-spring="wired">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Put the sensor on the spring</h3><p class="why">The sensor rides at the tip of the spring and measures tilt and flicks. Four wires run back to the main unit.</p></div>
+      <button class="done-btn" type="button" data-done="wired" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="diagram narrow">
+      <svg viewBox="0 0 620 210" role="img" aria-labelledby="s5-t">
+        <title id="s5-t">LSM6DSOX wiring for a wired spring: VIN to the ESP32's 3V3 pin, GND to ground, SCL to GPIO22, SDA to GPIO21. On the TWANG32 board, the TB2 Vcc terminal is 5 volts and is not used for this sensor.</title>
+        <rect class="bx-acc" x="20" y="20" width="190" height="170" rx="10"/>
+        <text class="t" x="36" y="44">ESP32</text>
+        <text class="s" x="36" y="62" data-main="board">TB2 terminal + header pin</text>
+        <text class="pn" x="196" y="92" text-anchor="end">3V3 pin</text>
+        <text class="pn" x="196" y="116" text-anchor="end">GND</text>
+        <text class="pn" x="196" y="140" text-anchor="end">GPIO22 (SCL)</text>
+        <text class="pn" x="196" y="164" text-anchor="end">GPIO21 (SDA)</text>
+        <rect class="bx" x="400" y="20" width="200" height="170" rx="10"/>
+        <text class="t" x="416" y="44">LSM6DSOX</text>
+        <text class="s" x="416" y="62">at the spring tip</text>
+        <text class="pn" x="416" y="92">VIN</text>
+        <text class="pn" x="416" y="116">GND</text>
+        <text class="pn" x="416" y="140">SCL</text>
+        <text class="pn" x="416" y="164">SDA</text>
+        <line class="w w33" x1="210" y1="88" x2="400" y2="88"/>
+        <line class="w wg" x1="210" y1="112" x2="400" y2="112"/>
+        <line class="w wc" x1="210" y1="136" x2="400" y2="136"/>
+        <line class="w wd" x1="210" y1="160" x2="400" y2="160"/>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li>Sensor <b>VIN</b> &rarr; the ESP32's <span class="pin">3V3</span> pin. <b>GND</b> &rarr; GND. <b>SCL</b> &rarr; <span class="pin">GPIO22</span>. <b>SDA</b> &rarr; <span class="pin">GPIO21</span>.</li>
+      <li data-main="board">On the TWANG32 board, use terminal TB2 for <span class="term">Gnd</span>, <span class="term">SCL</span> and <span class="term">SDA</span>, but take VIN from the ESP32 module's <span class="pin">3V3</span> header pin.</li>
+      <li>Solder the wires to the sensor; the snap-in connectors won't survive thousands of twangs. Run the cable along the spring under heat-shrink and leave a loose loop at the base.</li>
+      <li>Fix the sensor board flat on the spring's tip with a dab of hot glue or a small printed cap.</li>
+    </ol>
+    <div class="callout danger" data-main="board"><b>Don't use TB2's Vcc for the LSM6DSOX.</b> It's 5 V, and this board pulls its SDA and SCL lines up to its own supply, which would put 5 V on the ESP32's pins. (An old GY-521 MPU6050 board is fine on TB2's Vcc.)</div>
+  </div>
+</article>
+
+<article class="step" id="step-rx" data-title="Add the receiver radio" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Add the receiver radio</h3><p class="why">The main unit's half of the wireless link. The firmware finds it automatically at power-up.</p></div>
+      <button class="done-btn" type="button" data-done="rx" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="diagram narrow">
+      <svg viewBox="0 0 620 300" role="img" aria-labelledby="s6-t">
+        <title id="s6-t">RFM69HCW breakout to the main ESP32: VIN to 3V3, GND to GND, SCK to GPIO18, MISO to GPIO19, MOSI to GPIO23, CS to GPIO5, RST to GPIO4, G0 to GPIO32. A 78 millimetre wire antenna is soldered to the ANT pad.</title>
+        <rect class="bx-acc" x="20" y="20" width="170" height="262" rx="10"/>
+        <text class="t" x="36" y="44">ESP32</text>
+        <text class="pn" x="176" y="84" text-anchor="end">3V3</text>
+        <text class="pn" x="176" y="108" text-anchor="end">GND</text>
+        <text class="pn" x="176" y="132" text-anchor="end">GPIO18</text>
+        <text class="pn" x="176" y="156" text-anchor="end">GPIO19</text>
+        <text class="pn" x="176" y="180" text-anchor="end">GPIO23</text>
+        <text class="pn" x="176" y="204" text-anchor="end">GPIO5</text>
+        <text class="pn" x="176" y="228" text-anchor="end">GPIO4</text>
+        <text class="pn" x="176" y="252" text-anchor="end">GPIO32</text>
+        <rect class="bx" x="400" y="20" width="200" height="262" rx="10"/>
+        <text class="t" x="416" y="44">RFM69HCW</text>
+        <text class="pn" x="416" y="84">VIN</text>
+        <text class="pn" x="416" y="108">GND</text>
+        <text class="pn" x="416" y="132">SCK</text>
+        <text class="pn" x="416" y="156">MISO</text>
+        <text class="pn" x="416" y="180">MOSI</text>
+        <text class="pn" x="416" y="204">CS</text>
+        <text class="pn" x="416" y="228">RST</text>
+        <text class="pn" x="416" y="252">G0</text>
+        <text class="pn" x="586" y="62" text-anchor="end">ANT</text>
+        <line class="w w33" x1="190" y1="80" x2="400" y2="80"/>
+        <line class="w wg" x1="190" y1="104" x2="400" y2="104"/>
+        <line class="w wc" x1="190" y1="128" x2="400" y2="128"/>
+        <line class="w wmi" x1="190" y1="152" x2="400" y2="152"/>
+        <line class="w wd" x1="190" y1="176" x2="400" y2="176"/>
+        <line class="w wcs" x1="190" y1="200" x2="400" y2="200"/>
+        <line class="w wr" x1="190" y1="224" x2="400" y2="224"/>
+        <line class="w wi" x1="190" y1="248" x2="400" y2="248"/>
+        <line class="wa" x1="596" y1="58" x2="612" y2="4"/>
+        <text class="s" x="590" y="14" text-anchor="end">78 mm wire, upright</text>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li>Wire by the table: <b>VIN</b> &rarr; <span class="pin">3V3</span> (not 5 V), <b>GND</b> &rarr; GND, <b>SCK</b> &rarr; <span class="pin">GPIO18</span>, <b>MISO</b> &rarr; <span class="pin">GPIO19</span>, <b>MOSI</b> &rarr; <span class="pin">GPIO23</span>, <b>CS</b> &rarr; <span class="pin">GPIO5</span>, <b>RST</b> &rarr; <span class="pin">GPIO4</span>, <b>G0</b> &rarr; <span class="pin">GPIO32</span>. Leave EN and G1&ndash;G5 empty.</li>
+      <li data-main="board">None of these pins reach a terminal on the TWANG32 board. Solder short wires to the NodeMCU-32S's header pins on the underside, or to the top of the pins if the module sits in a socket.</li>
+      <li>Cut 78 mm of solid-core wire and solder it to the <b>ANT</b> pad. Stand it upright, away from the LED strip's metal channel and the power wires.</li>
+      <li>Power up with the serial console open. You should see <code>915 MHz radio ready on 925.000 MHz, network 42</code>.</li>
+    </ol>
+    <div class="callout tip">Check the module says <b>915 MHz</b> (or "RFM69HCW 868/915"). The 433 MHz version looks identical and won't talk to the controller.</div>
+  </div>
+</article>
+
+<article class="step" id="step-first" data-title="First power-up and phone setup">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>First power-up and phone setup</h3><p class="why">Everything from here on is done from your phone. Nothing needs recompiling.</p></div>
+      <button class="done-btn" type="button" data-done="first" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Plug in the 5 V supply. The strip plays a green wipe and a sparkle, then the first level.</li>
+      <li>On your phone, join the Wi-Fi network <b>TWANG</b> with the password <code>12345678</code>. The TWANG page opens by itself; if not, go to <b>192.168.4.1</b>.</li>
+      <li><b>Setup &rarr; LED strip:</b> set <i>Number of LEDs</i> to your strip's count. The blue exit should land on the last LED. Set <i>Power limit</i> to your supply's rating minus about 20% (3200 mA for a 4 A supply).</li>
+      <li><b>Sound:</b> under <i>Sound effects</i>, tap <i>Twang</i>. Then play a music track.</li>
+      <li><b>Setup &rarr; System</b> should show about 60 fps and name your motion sensor or radio.</li>
+      <li>Optional: <b>Setup &rarr; Wi-Fi</b>, add your home network. TWANG then also answers at <b>http://twang.local</b>. Change the TWANG network's password here too.</li>
+    </ol>
+    <div class="callout tip">If the player isn't green, the exit blue and enemies red, the strip uses a different colour order. Change <code>LED_COLOR_ORDER</code> in <code>config.h</code> and build from source.</div>
+  </div>
+</article>
+</div>
+
+<div class="part-title" data-spring="wireless"><h2 id="part-c">The wireless spring</h2><span class="tag">one weekend</span></div>
+<div class="steps" data-spring="wireless">
+
+<article class="step" id="step-prep" data-title="Prepare the controller boards" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Prepare the controller boards</h3><p class="why">A few small jobs that are easier before anything is wired together.</p></div>
+      <button class="done-btn" type="button" data-done="prep" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Solder a 78 mm solid-core antenna wire to the controller radio's <b>ANT</b> pad.</li>
+      <li>On the back of the LSM6DSOX board, cut the trace on the jumper marked <b>LED</b> if there is one, or remove the green power LED. It draws about a milliamp all day, which matters while the controller sleeps.</li>
+      <li>Flash the XIAO now, before it's buried in wiring: step "Flash the controller" below has the file. Plug it in over USB-C and do the esptool-js part, then come back.</li>
+      <li>Plan the base: battery, charger, XIAO and radio go in the weighted base, never on the spring. Leave a window for the charger's two LEDs and a slot for its USB-C port.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="step-batt" data-title="Battery, charger and switch" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Battery, charger and switch</h3><p class="why">The charger board protects the cell and charges it at 1 A over its own USB-C. The XIAO runs from the charger's output, through the switch.</p></div>
+      <button class="done-btn" type="button" data-done="batt" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 760 160" role="img" aria-labelledby="s9-t">
+        <title id="s9-t">The LiPo's plus and minus go to the TP4056 board's B plus and B minus. OUT plus goes through the slide switch to the XIAO's BAT plus pad; OUT minus goes to BAT minus. Two 220 kilohm resistors in series run from the switched plus to ground, and their middle goes to D0, with an optional 100 nanofarad capacitor from D0 to ground.</title>
+        <rect class="bx-warn" x="20" y="40" width="110" height="96" rx="10"/>
+        <text class="t" x="75" y="78" text-anchor="middle" dominant-baseline="central">LiPo</text>
+        <text class="s" x="75" y="98" text-anchor="middle" dominant-baseline="central">2000 mAh</text>
+        <text class="pn" x="120" y="62" text-anchor="end">+</text>
+        <text class="pn" x="120" y="122" text-anchor="end">&minus;</text>
+        <rect class="bx" x="190" y="30" width="150" height="116" rx="10"/>
+        <text class="t" x="265" y="88" text-anchor="middle" dominant-baseline="central">TP4056</text>
+        <text class="s" x="265" y="108" text-anchor="middle" dominant-baseline="central">USB-C charger</text>
+        <text class="pn" x="202" y="62">B+</text>
+        <text class="pn" x="202" y="122">B&minus;</text>
+        <text class="pn" x="328" y="62" text-anchor="end">OUT+</text>
+        <text class="pn" x="328" y="122" text-anchor="end">OUT&minus;</text>
+        <line class="w w5" x1="130" y1="58" x2="190" y2="58"/>
+        <line class="w wg" x1="130" y1="118" x2="190" y2="118"/>
+        <line class="w w5" x1="340" y1="58" x2="396" y2="58"/>
+        <rect class="bx" x="396" y="46" width="52" height="24" rx="6"/>
+        <circle cx="410" cy="58" r="5" style="fill:var(--ink)"/>
+        <text class="s" x="422" y="38" text-anchor="middle">switch</text>
+        <path class="w w5" d="M448 58 H600"/>
+        <path class="w wg" d="M340 118 H600"/>
+        <!-- divider between the switched + and ground, middle to D0 -->
+        <circle cx="520" cy="58" r="3.5" style="fill:var(--ink)"/>
+        <path class="w w5" d="M520 58 V64"/>
+        <rect class="res" x="512" y="64" width="16" height="18" rx="2"/>
+        <path class="w ws" d="M520 82 V94"/>
+        <rect class="res" x="512" y="94" width="16" height="18" rx="2"/>
+        <path class="w wg" d="M520 112 V118"/>
+        <circle cx="520" cy="118" r="3.5" style="fill:var(--ink)"/>
+        <text class="s" x="505" y="77" text-anchor="end">220k</text>
+        <text class="s" x="505" y="107" text-anchor="end">220k</text>
+        <path class="w ws" d="M520 88 H600"/>
+        <circle cx="520" cy="88" r="3.5" style="fill:var(--ink)"/>
+        <circle cx="566" cy="88" r="3.5" style="fill:var(--ink)"/>
+        <path class="w ws" d="M566 88 V98"/>
+        <line class="cap" x1="555" y1="98" x2="577" y2="98"/>
+        <line class="cap" x1="555" y1="106" x2="577" y2="106"/>
+        <path class="w wg" d="M566 106 V118"/>
+        <circle cx="566" cy="118" r="3.5" style="fill:var(--ink)"/>
+        <text class="s" x="566" y="140" text-anchor="middle">100 nF</text>
+        <rect class="bx-acc" x="600" y="30" width="140" height="116" rx="10"/>
+        <text class="t" x="694" y="80" text-anchor="middle" dominant-baseline="central">XIAO</text>
+        <text class="s" x="694" y="98" text-anchor="middle" dominant-baseline="central">pads underneath</text>
+        <text class="pn" x="612" y="62">BAT+</text>
+        <text class="pn" x="612" y="92">D0</text>
+        <text class="pn" x="612" y="122">BAT&minus;</text>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li><b>Check polarity first.</b> Put a meter on the battery's connector: note which wire is +. JST leads aren't standardised, and a reversed cell destroys the charger.</li>
+      <li>Battery + &rarr; <span class="term">B+</span>, battery &minus; &rarr; <span class="term">B&minus;</span> on the charger.</li>
+      <li>Charger <span class="term">OUT+</span> &rarr; the switch &rarr; the XIAO's <span class="pin">BAT+</span> pad. <span class="term">OUT&minus;</span> &rarr; <span class="pin">BAT&minus;</span>. Some boards print the outputs as just <b>+</b> and <b>&minus;</b>.</li>
+      <li>Two 220 k&Omega; resistors in series from the switched + to ground. Their middle goes to <span class="pin">D0</span>. Add the 100 nF capacitor from D0 to ground if you have one.</li>
+      <li>With the switch on, measure between <span class="pin">3V3</span> and <span class="pin">GND</span> on the XIAO: about <b>3.3 V</b>.</li>
+    </ol>
+    <div class="callout warn"><b>Use the BAT pads, not the XIAO's 5V pin.</b> The 5V pin is wired straight to the XIAO's USB port, so plugging in to flash would push 5 V back into the battery circuit. Through the BAT pads, flashing with the battery connected is fine.</div>
+    <div class="callout tip">The switch sits after the charger, so the controller charges with the switch off. Charging takes 2&frac12;&ndash;3 hours from flat.</div>
+  </div>
+</article>
+
+<article class="step" id="step-ctl" data-title="Wire the radio, sensor and motor" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Wire the radio, sensor and motor</h3><p class="why">The XIAO drawn from the top, USB-C up, with every pin in its real place. Each tag says where that pin's wire goes.</p></div>
+      <button class="done-btn" type="button" data-done="ctl" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 720 360" role="img" aria-labelledby="s10-t">
+        <title id="s10-t">XIAO ESP32-C3 pinout, top view with USB-C at the top. Left side, top to bottom: D0 to the battery divider, D1 to the sensor's I1, D2 to the radio's G0, D3 to the motor's IN, D4 to the sensor's SDA, D5 to the sensor's SCL, D6 to the radio's CS. Right side, top to bottom: 5V unused, GND to all grounds, 3V3 to the sensor, radio and motor power, D10 to the radio's MISO, D9 to the radio's MOSI, D8 to the radio's SCK, D7 to the radio's RST.</title>
+        <rect class="bx" x="300" y="26" width="120" height="22" rx="5"/>
+        <text class="s" x="360" y="41" text-anchor="middle">USB-C</text>
+        <rect class="bx-acc" x="270" y="44" width="180" height="304" rx="14"/>
+        <text class="t" x="360" y="196" text-anchor="middle" dominant-baseline="central">XIAO</text>
+        <text class="s" x="360" y="214" text-anchor="middle" dominant-baseline="central">ESP32-C3</text>
+        <text class="s" x="360" y="232" text-anchor="middle" dominant-baseline="central">top view</text>
+        <!-- left pins, top to bottom: y = 80, 120 ... 320 -->
+        <text class="pn" x="282" y="84">D0</text><text class="pn" x="282" y="124">D1</text><text class="pn" x="282" y="164">D2</text>
+        <text class="pn" x="282" y="204">D3</text><text class="pn" x="282" y="244">D4</text><text class="pn" x="282" y="284">D5</text><text class="pn" x="282" y="324">D6</text>
+        <line class="w ws" x1="270" y1="80" x2="196" y2="80"/>
+        <line class="w wi" x1="270" y1="120" x2="196" y2="120"/>
+        <line class="w wi" x1="270" y1="160" x2="196" y2="160"/>
+        <line class="w ws" x1="270" y1="200" x2="196" y2="200"/>
+        <line class="w wd" x1="270" y1="240" x2="196" y2="240"/>
+        <line class="w wc" x1="270" y1="280" x2="196" y2="280"/>
+        <line class="w wcs" x1="270" y1="320" x2="196" y2="320"/>
+        <text class="t" x="188" y="80" text-anchor="end" dominant-baseline="central">battery divider middle</text>
+        <text class="t" x="188" y="120" text-anchor="end" dominant-baseline="central">sensor I1</text>
+        <text class="t" x="188" y="160" text-anchor="end" dominant-baseline="central">radio G0</text>
+        <text class="t" x="188" y="200" text-anchor="end" dominant-baseline="central">motor IN (optional)</text>
+        <text class="t" x="188" y="240" text-anchor="end" dominant-baseline="central">sensor SDA</text>
+        <text class="t" x="188" y="280" text-anchor="end" dominant-baseline="central">sensor SCL</text>
+        <text class="t" x="188" y="320" text-anchor="end" dominant-baseline="central">radio CS</text>
+        <!-- right pins -->
+        <text class="pn" x="438" y="84" text-anchor="end">5V</text><text class="pn" x="438" y="124" text-anchor="end">GND</text><text class="pn" x="438" y="164" text-anchor="end">3V3</text>
+        <text class="pn" x="438" y="204" text-anchor="end">D10</text><text class="pn" x="438" y="244" text-anchor="end">D9</text><text class="pn" x="438" y="284" text-anchor="end">D8</text><text class="pn" x="438" y="324" text-anchor="end">D7</text>
+        <line class="x" x1="458" y1="74" x2="470" y2="86"/><line class="x" x1="458" y1="86" x2="470" y2="74"/>
+        <line class="w wg" x1="450" y1="120" x2="524" y2="120"/>
+        <line class="w w33" x1="450" y1="160" x2="524" y2="160"/>
+        <line class="w wmi" x1="450" y1="200" x2="524" y2="200"/>
+        <line class="w wd" x1="450" y1="240" x2="524" y2="240"/>
+        <line class="w wc" x1="450" y1="280" x2="524" y2="280"/>
+        <line class="w wr" x1="450" y1="320" x2="524" y2="320"/>
+        <text class="s" x="482" y="84" dominant-baseline="central">not used (battery feeds BAT pads)</text>
+        <text class="t" x="532" y="120" dominant-baseline="central">every GND</text>
+        <text class="t" x="532" y="160" dominant-baseline="central">VIN of sensor, radio, motor</text>
+        <text class="t" x="532" y="200" dominant-baseline="central">radio MISO</text>
+        <text class="t" x="532" y="240" dominant-baseline="central">radio MOSI</text>
+        <text class="t" x="532" y="280" dominant-baseline="central">radio SCK</text>
+        <text class="t" x="532" y="320" dominant-baseline="central">radio RST</text>
+        <text class="s" x="532" y="216" dominant-baseline="central" style="fill:var(--warn)">swapped vs. the XIAO's labels</text>
+        <text class="s" x="532" y="256" dominant-baseline="central" style="fill:var(--warn)">swapped vs. the XIAO's labels</text>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li><b>Radio:</b> <span class="term">VIN</span> &rarr; <span class="pin">3V3</span>, <span class="term">GND</span> &rarr; GND, <span class="term">SCK</span> &rarr; <span class="pin">D8</span>, <span class="term">MOSI</span> &rarr; <span class="pin">D9</span>, <span class="term">MISO</span> &rarr; <span class="pin">D10</span>, <span class="term">CS</span> &rarr; <span class="pin">D6</span>, <span class="term">RST</span> &rarr; <span class="pin">D7</span>, <span class="term">G0</span> &rarr; <span class="pin">D2</span>.</li>
+      <li><b>Sensor</b> (through the five spring wires in the next step): <span class="term">VIN</span> &rarr; <span class="pin">3V3</span>, <span class="term">GND</span> &rarr; GND, <span class="term">SDA</span> &rarr; <span class="pin">D4</span>, <span class="term">SCL</span> &rarr; <span class="pin">D5</span>, <span class="term">I1</span> &rarr; <span class="pin">D1</span>.</li>
+      <li><b>Motor module</b> (optional): <span class="term">VCC</span> &rarr; <span class="pin">3V3</span>, <span class="term">GND</span> &rarr; GND, <span class="term">IN</span> &rarr; <span class="pin">D3</span>.</li>
+      <li>Keep the radio's antenna pointing up, as far from the steel spring as the base allows.</li>
+    </ol>
+    <div class="callout danger"><b>D9 and D10 are deliberately the reverse of the XIAO's printed labels.</b> Wired by the silkscreen, the radio won't be found. Worse, a radio on D9 can stop the XIAO from booting.</div>
+  </div>
+</article>
+
+<article class="step" id="step-spring" data-title="Mount the sensor on the spring" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Mount the sensor on the spring</h3><p class="why">The five wires up the spring flex every time someone twangs it. How you run them decides whether the controller lasts years or weeks.</p></div>
+      <button class="done-btn" type="button" data-done="spring" aria-pressed="false">Mark step done</button>
+    </div>
+    <div class="diagram narrow">
+      <svg viewBox="0 0 620 300" role="img" aria-labelledby="s11-t">
+        <title id="s11-t">Side view: the weighted base holds the battery, charger, XIAO and radio. The spring rises from the base with the sensor board glued at its tip. Five thin wires run up the spring under heat-shrink, with a loose strain-relief loop where they leave the base. The radio antenna stands up from the base, away from the spring.</title>
+        <rect class="bx" x="120" y="226" width="380" height="58" rx="10"/>
+        <text class="t" x="310" y="250" text-anchor="middle" dominant-baseline="central">weighted base</text>
+        <text class="s" x="310" y="268" text-anchor="middle" dominant-baseline="central">battery &middot; charger &middot; switch &middot; XIAO &middot; radio</text>
+        <path class="spring" d="M250 226 l-12 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l24 -8 l-24 -8 l12 -8 V54"/>
+        <rect class="bx-acc" x="226" y="30" width="48" height="24" rx="4"/>
+        <text class="s" x="288" y="46">LSM6DSOX, glued flat</text>
+        <path class="w ws" d="M262 54 C 280 80, 270 110, 266 140 S 262 200, 278 210 C 300 222, 300 236, 286 236" style="stroke-width:2"/>
+        <text class="s" x="292" y="98">5 wires under heat-shrink</text>
+        <text class="s" x="304" y="210">loose loop</text>
+        <line class="wa" x1="440" y1="226" x2="440" y2="130"/>
+        <text class="s" x="448" y="140">78 mm antenna</text>
+        <text class="s" x="448" y="156">away from the spring</text>
+        <rect x="140" y="214" width="14" height="12" rx="2" style="fill:var(--accent)"/>
+        <text class="s" x="134" y="206" text-anchor="end">charger LEDs</text>
+      </svg>
+    </div>
+    <ol class="actions">
+      <li>Use thin, flexible, silicone-insulated wire. Solder all five wires to the sensor board: VIN, GND, SDA, SCL and I1.</li>
+      <li>Glue the board flat on the spring's tip, or print a small cap that holds it. Note which way it faces; you'll pick the tilt axis in the app later.</li>
+      <li>Run the wires along the spring, not through it, and cover them with heat-shrink in short sections so the spring can still bend.</li>
+      <li>Leave a loose loop where the wires enter the base, and anchor them with a cable tie or glue right after the loop.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="step-ctlflash" data-title="Flash the controller and link it" data-spring="wireless">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Flash the controller and link it</h3><p class="why">The controller and the main unit find each other by themselves. Both default to radio network 42.</p></div>
+      <button class="done-btn" type="button" data-done="ctlflash" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Download <b>TWANG-Next-0.1.0-controller-merged.bin</b> from the <a href="https://github.com/au12/Twang-Next/releases/latest" target="_blank" rel="noopener">latest release</a> (or <code>firmware/twang-controller-xiao-esp32c3-merged.bin</code>).</li>
+      <li>Plug the XIAO in over USB-C, open <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">esptool-js</a>, connect, and write the file at address <code>0x0</code>. If the XIAO doesn't show up, hold its <b>B</b> (boot) button while plugging it in.</li>
+      <li>Open a serial monitor at 115200 baud. Every two seconds it prints a line like <code>ch 0 linked | sent 800/2s heard 80 | main hears us at -48 dBm, 0% loss | batt 3950 mV</code>.</li>
+      <li>On your phone: <b>Setup &rarr; Wireless controller</b> should say <i>Connected</i>, with about 400 packets a second and the battery voltage. Tap <b>Buzz the controller</b> to test the motor.</li>
+    </ol>
+    <details>
+      <summary>Build the controller from source</summary>
+      <ol class="actions">
+        <li>In the Arduino IDE, choose the board <b>XIAO_ESP32C3</b> and open <code>controller/TWANGController/TWANGController.ino</code>. It needs the <b>RadioLib</b> library.</li>
+        <li>Network ID, sleep timeout and battery thresholds are in <code>controller_config.h</code>. If you change <code>NET_ID</code>, set the same number in <b>Setup &rarr; Wireless controller &rarr; Radio network</b>.</li>
+        <li>The compiler prints a RadioLib warning about "USB CDC for debug output". It's harmless here.</li>
+      </ol>
+      <div class="copy-row"><pre id="cmd-ctl">arduino-cli compile -b esp32:esp32:XIAO_ESP32C3 controller/TWANGController
+arduino-cli upload -b esp32:esp32:XIAO_ESP32C3 -p /dev/ttyACM0 controller/TWANGController</pre><button class="copy" type="button" data-copy="cmd-ctl">Copy</button></div>
+    </details>
+    <div class="meter">
+      <span class="r">linked</span><span>Working. The main unit hears it and answers.</span>
+      <span class="r">hunting</span><span>No answer. Check both antennas, the network ID, and that the main unit's log said its radio is ready.</span>
+      <span class="r">radio NOT FOUND</span><span>Wiring between the XIAO and its radio. Recheck D9/D10 first.</span>
+    </div>
+  </div>
+</article>
+</div>
+
+<div class="part-title"><h2 id="part-d">Tune it and finish</h2><span class="tag">an hour, then forever</span></div>
+<div class="steps">
+
+<article class="step" id="step-tune" data-title="Calibrate and tune the spring">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Calibrate and tune the spring</h3><p class="why">Two minutes on the Setup page turns "it works" into "it feels right".</p></div>
+      <button class="done-btn" type="button" data-done="tune" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li><b>Setup &rarr; Spring:</b> let the spring hang completely still and tap <b>Calibrate level</b>.</li>
+      <li>Tilt the spring forward. If the tilt meter doesn't move, change <b>Tilt axis</b> until it does. If it moves the wrong way, turn on <b>Reverse direction</b>.</li>
+      <li>Lower <b>Dead zone</b> until the player starts creeping on its own, then raise it by 2.</li>
+      <li>Flick the spring and watch the wobble meter. Set <b>Twang sensitivity</b> so a deliberate flick turns it blue and bumping the table doesn't. The original game used 230&deg;/s.</li>
+      <li>Play the first five levels. Movement speed and collisions are the original game's, so if it feels off, it's calibration or dead zone.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="step" id="step-finish" data-title="Make it a fixture">
+  <div class="num"></div>
+  <div class="step-body">
+    <div class="step-head">
+      <div><h3>Make it a fixture</h3><p class="why">Something people walk up to and play, instead of a project on the bench.</p></div>
+      <button class="done-btn" type="button" data-done="finish" aria-pressed="false">Mark step done</button>
+    </div>
+    <ol class="actions">
+      <li>Mount the strip along a hallway baseboard or a shelf edge. Up a wall works too: turn on <i>Death sparks fall</i> and set the bend point.</li>
+      <li>Print or adapt the enclosure in <code>parts/stl</code>. Keep the radio antenna outside any metal.</li>
+      <li>In <b>Setup &rarr; Game</b>, set <i>Start up in</i> to <i>Campaign</i>, and the screensaver timeout to taste. The fire screensaver runs while nobody's playing.</li>
+      <li>Back up everything: <b>Setup &rarr; System &rarr; Download backup</b>. Updates later: <b>Update firmware</b> with the release's <code>-firmware.bin</code> file, over Wi-Fi.</li>
+      <li>Then the fun part: the <b>Levels</b> tab. Check <b>Stats</b> for the levels people die on most, tune them, and build your own.</li>
+    </ol>
+  </div>
+</article>
+</div>
+
+<h2 id="trouble">Troubleshooting</h2>
+<div class="card">
+  <div class="tblwrap">
+  <table class="tbl">
+    <thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>esptool-js finds no port</td><td>Charge-only cable, or no USB driver</td><td>Try another cable. Install the CP210x driver for a NodeMCU-32S</td></tr>
+      <tr><td>Strip stays dark</td><td>Wired to the output end, or data and clock swapped</td><td>Use the end the arrows point away from. Check DI/CI against GPIO16/17</td></tr>
+      <tr><td>Strip flickers or the far end is pink</td><td>Voltage drop or weak supply</td><td>Inject power at both ends. Lower the power limit</td></tr>
+      <tr><td>Wrong colours</td><td>Strip colour order</td><td>Change <code>LED_COLOR_ORDER</code> in <code>config.h</code></td></tr>
+      <tr><td>No sound</td><td>Amp power, or the wrong audio output in the firmware</td><td>Check the amp's 5 V. With a MAX98357A, the firmware must be built with <code>AUDIO_OUT_I2S</code></td></tr>
+      <tr><td>Crackling sound</td><td>Too many phones watching the live view</td><td>Close the page on phones you aren't using</td></tr>
+      <tr><td>Player creeps on its own</td><td>Calibration or dead zone</td><td>Calibrate with the spring still, then raise the dead zone by 2</td></tr>
+      <tr><td>Twang fires by itself, or never</td><td>Sensitivity</td><td>Watch the wobble meter and move <i>Twang sensitivity</i></td></tr>
+      <tr><td>Main unit log: "No 915 MHz radio found"</td><td>Receiver wiring or power</td><td>Check VIN is on 3V3 and SCK/MISO/MOSI/CS on 18/19/23/5</td></tr>
+      <tr><td>Controller always "hunting"</td><td>Network ID mismatch, a missing antenna, or no receiver</td><td>Both ends on network 42, both antennas fitted, main unit's radio found</td></tr>
+      <tr><td>Controller says "radio NOT FOUND" and buzzes long</td><td>Radio wiring</td><td>MOSI on D9, MISO on D10, then SCK and CS</td></tr>
+      <tr><td>XIAO only runs after pressing reset</td><td>Something holds D9 low at power-up</td><td>Make sure the radio's MISO is on D10, not D9</td></tr>
+      <tr><td>Controller dead though charged</td><td>The charger's protection tripped</td><td>Plug the charger's USB-C in for a moment to reset it</td></tr>
+      <tr><td>Sleeps right after waking</td><td>Battery below 3.25 V, or no battery divider fitted</td><td>Charge it. Without the divider, set <code>HAS_BATTERY_SENSE 0</code></td></tr>
+      <tr><td>Battery reading jumps around</td><td>Noise on the divider</td><td>Add the 100 nF capacitor from D0 to GND</td></tr>
+      <tr><td>Never sleeps</td><td>The spring twitches above the motion threshold</td><td>Raise <code>MOTION_DPS</code> in <code>controller_config.h</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:12px">The serial console helps with almost everything: 115200 baud, and type <code>?</code> on the main unit for its status.</p>
+</div>
+
+<footer>
+  For TWANG Next 0.1.0. Pins match <code>TWANG32/config.h</code> and <code>controller/TWANGController/controller_config.h</code> in <a href="https://github.com/au12/Twang-Next" target="_blank" rel="noopener">au12/Twang-Next</a>. More detail: <code>docs/HARDWARE.md</code> and <code>docs/CONTROLLER.md</code>. The radio runs at &minus;2 dBm, the RFM69HCW's minimum, on fixed frequencies in the 902&ndash;928 MHz band (FCC Part 15.249 field-strength class); it's a home-built device, not a certified product.
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'twang-build-guide-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  if (state.main !== 'own') state.main = 'board';
+  if (state.spring !== 'wired') state.spring = 'wireless';
+
+  // header strip: 48 LEDs, a player creeping toward an enemy, the exit at the end
+  var leds = document.getElementById('leds');
+  var N = 48, cells = [];
+  for (var i = 0; i < N; i++) { var c = document.createElement('i'); leds.appendChild(c); cells.push(c); }
+  var player = 6, enemy = 30, dir = 1, reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function paint(){
+    for (var i = 0; i < N; i++) cells[i].className = '';
+    cells[N - 1].className = 'x';
+    if (enemy >= 0) cells[enemy].className = 'e';
+    cells[player].className = 'p';
+  }
+  paint();
+  if (!reduce) setInterval(function(){
+    player += dir;
+    if (enemy >= 0 && player >= enemy - 1) { enemy = -1; }
+    if (player >= N - 2) { player = 4; enemy = 22 + Math.floor(Math.random() * 16); }
+    paint();
+  }, 160);
+
+  // overview diagram strip dots
+  var ov = document.getElementById('ov-leds'), ns = 'http://www.w3.org/2000/svg';
+  for (var k = 0; k < 16; k++) {
+    var d = document.createElementNS(ns, 'circle');
+    d.setAttribute('cx', 470 + k * 15.9); d.setAttribute('cy', 83); d.setAttribute('r', 4.5);
+    d.setAttribute('class', k === 2 ? 'led-p' : k === 9 ? 'led-e' : k === 15 ? 'led-x' : 'led-o');
+    ov.appendChild(d);
+  }
+
+  // build path
+  var radios = document.querySelectorAll('input[name="main"], input[name="spring"]');
+  radios.forEach(function(r){
+    r.checked = state[r.name] === r.value;
+    r.addEventListener('change', function(){ if (r.checked) { state[r.name] = r.value; save(); applyPath(); } });
+  });
+  function fits(el){
+    var m = el.getAttribute('data-main'), s = el.getAttribute('data-spring');
+    return (!m || m === state.main) && (!s || s === state.spring);
+  }
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  function applyPath(){
+    document.querySelectorAll('[data-main], [data-spring]').forEach(function(el){
+      if (el.tagName === 'INPUT') return;
+      // an attribute, not el.hidden: SVG elements have no hidden property
+      if (fits(el)) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+    });
+    var n = 0, toc = document.getElementById('toc');
+    toc.innerHTML = '';
+    steps.forEach(function(st){
+      if (st.hasAttribute('hidden')) return;
+      n++;
+      st.querySelector('.num').textContent = n;
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + st.id; a.setAttribute('data-toc', st.id);
+      var sp = document.createElement('span'); sp.className = 'n'; sp.textContent = n;
+      a.appendChild(sp); a.appendChild(document.createTextNode(st.getAttribute('data-title')));
+      li.appendChild(a); toc.appendChild(li);
+    });
+    document.getElementById('chip-steps').textContent = n;
+    updateProgress();
+  }
+  function updateProgress(){
+    var total = 0, done = 0;
+    steps.forEach(function(st){
+      if (st.hasAttribute('hidden')) return;
+      total++;
+      var on = !!state['step-' + st.id];
+      if (on) done++;
+      var link = document.querySelector('[data-toc="' + st.id + '"]');
+      if (link) link.classList.toggle('done', on);
+    });
+    document.getElementById('bar').style.width = (total ? done / total * 100 : 0) + '%';
+    document.getElementById('progress-text').textContent = done + ' of ' + total + ' steps done';
+  }
+  document.querySelectorAll('[data-done]').forEach(function(btn){
+    var step = btn.closest('.step'), id = 'step-' + step.id;
+    function render(){
+      var on = !!state[id];
+      step.classList.toggle('done', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? 'Done ✓' : 'Mark step done';
+    }
+    render();
+    btn.addEventListener('click', function(){ state[id] = !state[id]; save(); render(); updateProgress(); });
+  });
+  document.querySelectorAll('[data-part]').forEach(function(box){
+    var id = 'part-' + box.getAttribute('data-part');
+    box.checked = !!state[id];
+    box.addEventListener('change', function(){ state[id] = box.checked; save(); });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.getAttribute('data-copy'));
+      var text = pre.textContent;
+      function selectIt(){ var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+      try {
+        navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+  });
+  applyPath();
+})();
+</script>
+
+</body>
+</html>

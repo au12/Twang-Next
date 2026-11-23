@@ -20,9 +20,16 @@ g++ -std=c++17 -O1 -g -Wall -Wextra -Wno-unused-parameter -fsanitize=address,und
 ./build/test_link
 
 # the controller sketch carries copies of the shared headers: they must match
-for f in twang_link.h twang_imu.h; do
+for f in twang_link.h twang_imu.h twang_rf69.h; do
   if ! cmp -s TWANG32/src/link/$f controller/TWANGController/$f; then
     echo "controller/TWANGController/$f differs from TWANG32/src/link/$f: run tools/sync-link.sh"
     exit 1
   fi
 done
+
+# the firmware reports the same version the release is published under
+fw=$(sed -n 's/^#define TWANG_VERSION "\([^"]*\)".*/\1/p' TWANG32/src/app/app.h)
+if [ "$fw" != "$(tr -d '[:space:]' < VERSION)" ]; then
+  echo "TWANG_VERSION in TWANG32/src/app/app.h ($fw) doesn't match VERSION"
+  exit 1
+fi
